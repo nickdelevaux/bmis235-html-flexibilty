@@ -8,6 +8,9 @@
       "higher_is_better": true,
       "input_step": 0.1,
       "mdc": 1.5,
+      "related_muscles": [
+        "calves"
+      ],
       "instructions": [
         "Barefoot. Lay a tape measure on the floor at right angles to the wall, 0 at the wall. Stand facing the wall with two fingers of each hand on it for balance.",
         "Put the big toe of the tested foot at 10 cm, heel down. Lunge so your knee touches the wall, keeping it in line with your second toe.",
@@ -27,6 +30,9 @@
       "units": "cm",
       "higher_is_better": true,
       "input_step": 0.5,
+      "related_muscles": [
+        "hamstrings"
+      ],
       "instructions": [
         "Warm up with about 5 minutes of gentle hamstring and lower-back stretches.",
         "Shoes off. Sit with the tested leg straight, sole flat against a box. Bend the other knee, foot flat on the floor.",
@@ -46,6 +52,9 @@
       "units": "cm",
       "higher_is_better": true,
       "input_step": 1.0,
+      "related_muscles": [
+        "shoulders"
+      ],
       "instructions": [
         "Warm up gently, then practise the movement twice.",
         "Standing, reach one hand over that shoulder and down the middle of your back, palm on your back, fingers pointing down.",

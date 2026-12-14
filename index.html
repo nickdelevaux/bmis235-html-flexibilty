@@ -2,106 +2,121 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: #222;
-      background: #f7f7f9;
-      line-height: 1.6;
-    }
-    header {
-      background: #1f3a5f;
-      color: #fff;
-      padding: 1rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 1.5rem;
-    }
-    nav a { color: #fff; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-    .hero { text-align: center; padding: 2rem 0; }
-    .hero h2 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-    .card {
-      flex: 1 1 250px;
-      background: #fff;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-    .card h3 { margin-top: 0; }
-    footer {
-      background: #1f3a5f;
-      color: #fff;
-      text-align: center;
-      padding: 1rem;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobility Tracker</title>
+  <meta name="description" content="Log weekly mobility tests and track your progress.">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Chart.js, pinned to one version. The integrity hash makes the browser
+       refuse the file if the CDN ever serves something different. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
+          integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>My Site</h1>
-    <nav>
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <main class="container">
+    <header>
+      <h1>Mobility Tracker</h1>
+      <p class="muted">Test once a week. Small, regular check-ins beat occasional big sessions.</p>
+    </header>
 
-  <main>
-    <section class="hero">
-      <h2>Welcome!</h2>
-      <p>This is a simple home page built with HTML and CSS.</p>
+    <div id="load-error" class="alert alert-error" role="alert" hidden></div>
+    <noscript><div class="alert alert-error">This app needs JavaScript turned on.</div></noscript>
+
+    <!-- Who's testing -->
+    <section id="who" aria-labelledby="who-label" hidden>
+      <label id="who-label" for="user-select">Who's testing?</label>
+      <select id="user-select">
+        <option value="" disabled selected>Pick your name</option>
+      </select>
+      <p class="hint">No password. Anyone using this browser can see the names in this list.</p>
+
+      <form id="new-tester-form" class="card" hidden>
+        <label for="new-tester-name">Your first name</label>
+        <input id="new-tester-name" type="text" maxlength="40" autocomplete="given-name" required>
+        <div id="new-tester-error" class="alert alert-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary">Continue</button>
+      </form>
+
+      <div id="pick-prompt" class="alert alert-info">Pick your name to start, or add yourself if you're new.</div>
     </section>
 
-    <section class="cards">
-      <article class="card" id="about">
-        <h3>About</h3>
-        <p>A little bit about me and what this site is for.</p>
-      </article>
-      <article class="card">
-        <h3>Projects</h3>
-        <p>Things I'm working on and learning about.</p>
-      </article>
-      <article class="card" id="contact">
-        <h3>Contact</h3>
-        <p>Ways to get in touch.</p>
-      </article>
-    </section>
+    <div id="app-body" hidden>
+      <div id="week-status" class="alert" role="status"></div>
+
+      <!-- Log scores -->
+      <section aria-labelledby="log-heading">
+        <h2 id="log-heading">Log this week's scores</h2>
+        <p class="muted">Enter left and right for each test you did. Leave a test blank to skip it.</p>
+
+        <form id="score-form" class="card" novalidate>
+          <label for="test-date">Date tested</label>
+          <input id="test-date" type="date" required>
+          <p class="hint" id="date-hint"></p>
+
+          <div id="test-fields"></div>
+
+          <label for="score-notes">Notes (optional)</label>
+          <input id="score-notes" type="text" maxlength="300" placeholder="e.g. tested after a run, felt stiff">
+
+          <button type="submit" class="btn btn-primary">Save scores</button>
+        </form>
+
+        <div id="save-messages" aria-live="polite"></div>
+
+        <!-- Feedback question for user testing -->
+        <form id="feedback-form" class="card" hidden>
+          <fieldset>
+            <legend>Optional: What made it hard to do your mobility work this week?</legend>
+            <div id="feedback-options"></div>
+          </fieldset>
+          <div id="feedback-other-wrap" hidden>
+            <label for="feedback-other">What made it hard?</label>
+            <input id="feedback-other" type="text" maxlength="300">
+          </div>
+          <div id="feedback-error" class="alert alert-error" role="alert" hidden></div>
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary">Send</button>
+            <button type="button" id="feedback-skip" class="btn">Skip</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Progress -->
+      <section aria-labelledby="progress-heading">
+        <h2 id="progress-heading">Progress</h2>
+        <div id="progress-empty" class="alert alert-info">No scores yet. Log your first week above to start your chart.</div>
+        <div id="progress-content" hidden>
+          <div class="metrics">
+            <div class="metric"><div class="metric-label">Streak</div><div class="metric-value" id="streak"></div></div>
+            <div class="metric"><div class="metric-label" id="recent-label"></div><div class="metric-value" id="recent"></div></div>
+          </div>
+          <p class="hint" id="streak-note" hidden>Your streak ends if you don't log a test by Sunday.</p>
+
+          <div class="tabs" role="tablist" id="tabs"></div>
+          <div id="tab-panel" role="tabpanel"></div>
+        </div>
+
+        <details id="entries">
+          <summary>My logged entries</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Test</th><th>Left</th><th>Right</th><th>Notes</th></tr></thead>
+              <tbody id="entries-body"></tbody>
+            </table>
+          </div>
+        </details>
+        <button type="button" id="export-mine" class="btn">Export my data (CSV)</button>
+      </section>
+    </div>
+
+    <footer>
+      <p class="hint">Your scores are saved only in this browser. Clearing your browsing data deletes them, so export a copy to keep one.</p>
+      <p class="hint"><button type="button" id="export-all" class="link-button">Export all data on this device (CSV)</button></p>
+      <div id="export-message" aria-live="polite"></div>
+      <p class="hint">Stretches from <a href="https://github.com/yuhonas/free-exercise-db" rel="noopener">free-exercise-db</a> (public domain). General fitness information, not medical advice.</p>
+      <p>&copy; 2026 Nick Delevaux</p>
+    </footer>
   </main>
-
-  <footer>
-    <p>&copy; 2026 Nick Delevaux</p>
-  </footer>
 </body>
 </html>

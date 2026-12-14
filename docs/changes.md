@@ -1,5 +1,29 @@
 # Changes
 
+## Step 5: static version for Cloudflare Pages
+
+The app is now plain HTML, CSS and JavaScript at the repo root (`index.html`, `css/`, `js/`), with no build step. The Python/Streamlit version moved to `legacy/` and still runs from there. The simple home page that was at the root moved to `legacy/homepage.html`, and your name is now in the app's footer.
+
+- **Same features:** name picker, the 3 checked tests with their steps, common mistakes, source notes and links, left/right entry, this week's status, streak and weeks tested, progress charts, the "within measurement error" note, the feedback question (once per tester per week), and the logged-entries table.
+- **Storage:** scores and feedback are saved in the browser's `localStorage` instead of CSV files.
+- **Data loading:** `mobility_tests.json` and `stretches.json` are loaded with `fetch()`.
+- **Charts:** Chart.js 4.6.3 from jsDelivr, pinned with an integrity hash.
+- **Export:** "Export my data (CSV)" exports the current tester's records. "Export all data on this device" in the footer exports everyone's. Text that a spreadsheet might run as a formula is made safe.
+- **Tests:** the scoring logic is in `js/analytics.js`, with Node tests in `tests/` (`npm test`) that mirror the Python tests.
+
+### What works differently from the Python version
+
+- **Data lives in each browser.** Testers on different phones don't share data, and you collect results with the CSV export. Clearing browsing data, or closing a private window, deletes it. Scores saved by the Python version (`data/user/*.csv`) aren't imported.
+- **Names are per browser.** The picker only lists people who used that browser.
+- **The selected name survives a page reload** in the same tab. The Python version forgot it on reload. Closing the tab still forgets it.
+- **"Today" is the tester's own device date.** The Python version used the date on the machine running Streamlit.
+- **Saved tests are cleared after saving.** Rejected entries stay for fixing. The Python version kept every value, so pressing Save again logged the same scores twice.
+- **No "since first week" change in the first week.** The Python version showed "+0".
+- **New: "Stretches for this area"** under each test lists related stretches from `stretches.json`: calves for knee-to-wall, hamstrings for sit-and-reach, shoulders for back scratch. The Python version didn't show stretches.
+- **Charts look slightly different.** Right is a dashed orange line, where it used to be light blue. The x-axis is labelled only at logged weeks, still spaced to scale. If the CDN can't be reached, a message replaces the chart, and saving still works.
+- **The CSV export replaces "Download my scores".** It now includes feedback answers too, in one file with a `record_type` column.
+- **Typing letters into a score box** gives the "between -100 and 100" error. Streamlit's number box didn't accept letters at all.
+
 ## Step 4: knee-to-wall checked against Konor et al. (2012)
 
 Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md).
@@ -47,7 +71,7 @@ Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md)
 
 ## Step 1: data and tracking
 
-- Added `scripts/fetch_exercises.py`: saves the 123 stretching exercises from free-exercise-db to `data/exercises/stretches.json`.
+- Added `scripts/fetch_exercises.py` (now `legacy/scripts/`): saves the 123 stretching exercises from free-exercise-db to `data/exercises/stretches.json`.
 - Added `data/tests/mobility_tests.json` with 3 tests. `source_url` is still TODO for each.
 - Added `src/analytics/` (CSV storage, weekly progress, consistency streak) and the Streamlit app `src/app.py`.
 - Created empty placeholders for `src/automation/` and `src/ai/`.

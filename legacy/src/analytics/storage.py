@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]  # repo root (this file is in legacy/src/analytics/)
 USER_DATA_DIR = PROJECT_ROOT / "data" / "user"
 
 SCORE_COLUMNS = ["date", "user", "test_id", "left", "right", "notes"]

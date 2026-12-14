@@ -22,7 +22,7 @@ DATASET_URL = (
 IMAGE_BASE_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
 CATEGORY = "stretching"
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]  # repo root (this file is in legacy/scripts/)
 OUTPUT_PATH = PROJECT_ROOT / "data" / "exercises" / "stretches.json"
 
 

@@ -4,31 +4,45 @@
 
 A weekly check-in app. Do three quick mobility tests, log left and right scores, and watch your progress and testing streak over time. See [docs/claim.md](docs/claim.md).
 
-## Setup
+The app is plain HTML, CSS and JavaScript with no build step, so it can be hosted on any static host, such as Cloudflare Pages. The earlier Python/Streamlit version is in [legacy/](legacy/).
 
-Requires Python 3.10+.
+## Run it locally
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env             # optional
-```
-
-## Run
+The app loads its data with `fetch()`, so open it through a web server, not by double-clicking `index.html`. From the project root:
 
 ```bash
-python scripts/fetch_exercises.py   # refreshes data/exercises/stretches.json
-streamlit run src/app.py            # opens http://localhost:8501
-pytest                              # runs the analytics tests
+python3 -m http.server 8000
 ```
 
-Run all commands from the project root.
+Then go to http://localhost:8000. Any static server works (for example `npx serve`).
+
+## Deploy to Cloudflare Pages
+
+**From Git:** in Cloudflare, go to Workers & Pages, then Create, then Pages, and connect this repository. Then use these settings:
+
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | *(leave empty)* |
+| Build output directory | `/` |
+
+**Without Git:** choose "Upload assets" and upload the project folder.
+
+Charts load Chart.js 4.6.3 from the jsDelivr CDN, pinned with an integrity hash. If the CDN can't be reached, the app still saves scores and shows a message where the chart would be.
+
+## Tests
+
+```bash
+npm test
+```
+
+This runs the Node tests for the scoring logic in `js/analytics.js` and `js/storage.js`. It needs Node 18+ and nothing to install.
 
 ## How scoring works
 
 - **Every test is scored in cm, and higher is better.** Sit-and-reach and shoulder reach can be negative (short of your toes, or a gap between your hands).
-- **Each test has a left and a right score.** The side is the foot tested (knee-to-wall), the straight leg (sit-and-reach), or the arm reaching over the shoulder (shoulder reach).
+- **Each test has a left and a right score.** The side is the foot tested (knee-to-wall), the straight leg (sit-and-reach), or the arm reaching over the shoulder (back scratch).
 - **Weeks start on Monday.** If you log a test twice in one week, the later entry counts.
 - **The streak** counts consecutive weeks with at least one test logged. A banner shows whether this week is logged yet and how many days are left, so a streak never looks active after someone stops.
 - **Small changes are flagged.** For knee-to-wall, a change under 1.5 cm since your first week is shown in grey with "Within measurement error, may not be a real change". That's the error figure from the source study.
@@ -36,29 +50,34 @@ Run all commands from the project root.
 
 ## Testers and data
 
-- **Picking a name:** pick your name at the top, or add a new one. There are no passwords, so anyone using the app can see the list of names and switch between them. This is fine for supervised user testing, not for real users.
-- **Where data is saved:** scores go to `data/user/scores.csv`, with a `user` column. Answers to the feedback question go to `data/user/feedback.csv`. Both are gitignored.
-- **Storing data elsewhere:** set `MOBILITY_SCORES_PATH` or `MOBILITY_FEEDBACK_PATH` in `.env`.
+- **Saved in the browser:** scores and feedback answers are kept in that browser's `localStorage`. Nothing is sent to a server.
+  - Each tester's data stays on the device and browser they used.
+  - Clearing browsing data, or using a private window, loses it.
+- **Picking a name:** pick your name at the top, or add a new one. There are no passwords, so anyone using the same browser can see the names and switch between them.
+- **Collecting results:** after a session, have each tester press **Export my data (CSV)**, or use **Export all data on this device** in the footer, and send you the file.
+  - The CSV has one row per score (`record_type` = `score`) and one row per feedback answer (`record_type` = `feedback`).
+  - Exports from several testers can be combined by stacking the files and keeping one header row.
 
 See [docs/user-testing.md](docs/user-testing.md) for the session template.
 
 ## Project layout
 
 ```
+index.html          the app
+css/styles.css
+js/
+  app.js            page and event handling
+  analytics.js      scoring logic: weeks, streaks, validation, CSV (no DOM)
+  storage.js        localStorage wrapper
 data/
-  exercises/    stretches.json (generated) + SOURCE.md (source and license)
-  tests/        mobility_tests.json (the 3 tests) + SOURCES.md (source checks)
-  user/         scores.csv + feedback.csv (gitignored)
-scripts/        fetch_exercises.py
-src/
-  analytics/    CSV storage, weekly progress, consistency streak
-  automation/   not built yet
-  ai/           not built yet (coach.py, safety.py, prompts/)
-  app.py        Streamlit app
-tests/          pytest tests for src/analytics
-docs/           claim.md, user-testing.md, changes.md
+  exercises/        stretches.json + SOURCE.md (source and license)
+  tests/            mobility_tests.json (the 3 tests) + SOURCES.md (source checks)
+tests/              Node tests (npm test)
+docs/               claim.md, user-testing.md, changes.md
+legacy/             the earlier Python/Streamlit version
 ```
 
-## Data source
+## Data sources
 
-Stretches come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), released into the public domain under the Unlicense. See [data/exercises/SOURCE.md](data/exercises/SOURCE.md).
+- **Stretches:** from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is public domain (Unlicense). See [data/exercises/SOURCE.md](data/exercises/SOURCE.md).
+- **Mobility tests:** each test's instructions were checked against its source. See [data/tests/SOURCES.md](data/tests/SOURCES.md).
