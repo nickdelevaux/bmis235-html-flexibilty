@@ -1,0 +1,3 @@
+[browser]
+# Score data is personal: send no usage stats to Streamlit.
+gatherUsageStats = false

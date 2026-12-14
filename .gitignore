@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Personal score data stays on your machine
+data/user/*
+!data/user/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
