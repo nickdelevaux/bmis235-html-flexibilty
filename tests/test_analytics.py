@@ -35,6 +35,15 @@ def test_load_tests_has_three_tests_with_required_fields():
         assert t.name and t.units and t.body_area and t.source_url
         assert 2 <= len(t.instructions) <= 5, "keep steps short for first-time users"
         assert t.common_mistakes
+        assert t.source_url.startswith("https://")
+
+
+def test_source_notes_cover_the_known_caveats():
+    tests = {t.id: t for t in load_tests()}
+    assert "Senior Fitness Test" in tests["shoulder_reach"].source_note
+    assert "our variation" in tests["shoulder_reach"].source_note
+    assert "not to compare against norms" in tests["shoulder_reach"].source_note
+    assert "not to diagnose" in tests["sit_and_reach"].source_note
 
 
 # ---------------------------------------------------------------------- scores

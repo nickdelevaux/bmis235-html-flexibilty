@@ -46,7 +46,7 @@ See [docs/user-testing.md](docs/user-testing.md) for the session template.
 ```
 data/
   exercises/    stretches.json (generated) + SOURCE.md (source and license)
-  tests/        mobility_tests.json (the 3 tests)
+  tests/        mobility_tests.json (the 3 tests) + SOURCES.md (source checks)
   user/         scores.csv + feedback.csv (gitignored)
 scripts/        fetch_exercises.py
 src/

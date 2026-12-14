@@ -13,37 +13,42 @@
         "Measure big toe to wall in cm. Best of 3, each side."
       ],
       "common_mistakes": "Letting the heel lift, or the knee cave inward, as it reaches the wall.",
-      "source_url": "TODO"
+      "source_note": "",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/22666642/"
     },
     {
       "id": "sit_and_reach",
-      "name": "Sit-and-reach (single-leg / back-saver)",
-      "body_area": "hamstrings and lower back",
+      "name": "Back-saver sit-and-reach",
+      "body_area": "hamstrings",
       "units": "cm",
       "higher_is_better": true,
       "instructions": [
-        "Sit with the tested leg straight, sole flat against a box or step. Bend the other knee.",
-        "Hands stacked, reach slowly along the straight leg and hold 2 seconds.",
-        "Measure fingertips to toes: + past toes, − short of toes, 0 touching.",
-        "Warm up first. Best of 3, each side."
+        "Warm up with about 5 minutes of gentle hamstring and lower-back stretches.",
+        "Shoes off. Sit with the tested leg straight, sole flat against a box. Bend the other knee, foot flat on the floor.",
+        "Lay a ruler on the box with 0 at the end where your foot is.",
+        "Right hand over left, slowly slide your hands forward along the ruler as far as you can, keeping the straight knee straight.",
+        "Read your fingertips to the nearest 0.5 cm (+ past your foot, − short of it). Do 3 reaches and record the average, each leg."
       ],
-      "common_mistakes": "Bending the knee of the straight leg, or bouncing to reach further.",
-      "source_url": "TODO"
+      "common_mistakes": "Bending the knee of the straight leg, or lunging forward instead of reaching slowly.",
+      "source_note": "Measures hamstring flexibility, not lower back. In the source study it was slightly (not significantly) less valid than the standard two-leg sit-and-reach, and its validity was only weak to moderate, weakest in men. Use it to track your own change over time, not to diagnose tight hamstrings.",
+      "source_url": "https://www.jssm.org/jssm-08-116.xml-Fulltext"
     },
     {
       "id": "shoulder_reach",
-      "name": "Shoulder reach behind back (back scratch)",
+      "name": "Back scratch (shoulder reach)",
       "body_area": "shoulder",
       "units": "cm",
       "higher_is_better": true,
       "instructions": [
-        "Stand tall. Reach one hand over that shoulder and down your back.",
-        "Reach the other hand behind your lower back and up.",
-        "Bring the middle fingers toward each other without straining.",
-        "Measure between fingertips: + overlap, − gap, 0 touching. Best of 2, each side."
+        "Warm up gently, then practise the movement twice.",
+        "Standing, reach one hand over that shoulder and down the middle of your back, palm on your back, fingers pointing down.",
+        "Put the other hand behind your back, palm out, fingers up, and reach up as far as you can.",
+        "A helper lines up your middle fingers and measures between the tips to the nearest cm: + overlap, − gap, 0 touching.",
+        "Test twice and record the better score. Repeat with the arms swapped; the side is the arm over the shoulder."
       ],
-      "common_mistakes": "Recording the wrong side: the side is the arm reaching over the shoulder.",
-      "source_url": "TODO"
+      "common_mistakes": "Forcing the reach past a comfortable stretch. Stop if you feel pain.",
+      "source_note": "From the Senior Fitness Test, which was designed for adults aged 60 and over. The protocol records one best score; recording left and right separately is our variation. Its published norms are for ages 60–94, so use your scores to track your own progress, not to compare against norms.",
+      "source_url": "https://www.topendsports.com/testing/tests/back-scratch.htm"
     }
   ]
 }

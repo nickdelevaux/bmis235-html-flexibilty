@@ -18,6 +18,7 @@ class MobilityTest:
     units: str
     instructions: tuple[str, ...]
     common_mistakes: str
+    source_note: str
     source_url: str
     higher_is_better: bool = True
 
@@ -34,6 +35,7 @@ def load_tests(path: Path = DEFAULT_TESTS_PATH) -> list[MobilityTest]:
                 units=item["units"],
                 instructions=tuple(item["instructions"]),
                 common_mistakes=item.get("common_mistakes", ""),
+                source_note=item.get("source_note", ""),
                 source_url=item.get("source_url", "TODO"),
                 higher_is_better=item.get("higher_is_better", True),
             )

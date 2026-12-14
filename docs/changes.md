@@ -1,5 +1,22 @@
 # Changes
 
+## Step 3: test instructions checked against sources
+
+Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md).
+
+- **Back-saver sit-and-reach:** matched to López-Miñarro et al. (2009).
+  - Record the average of 3 reaches, not the best.
+  - Added a 5-minute warm-up, shoes off, right hand over left, and the nearest 0.5 cm.
+  - Removed the 2-second hold and "don't bounce", which the paper doesn't support.
+  - Body area is now hamstrings only, not lower back.
+  - Added an app note: use it for tracking change, not diagnosis. Its validity was only slightly, and not significantly, lower than the standard test.
+- **Back scratch:** matched to Topend Sports (Senior Fitness Test).
+  - Practise twice, test twice, keep the better score, nearest cm.
+  - Added the hand positions, a helper to measure, and stopping if it hurts.
+  - Added an app note: it's a senior (60+) protocol, recording each side separately is our variation, and scores are for personal progress, not norms.
+- **Knee-to-wall:** source URL added, but **not checked yet**, because PubMed blocks automated access. The instructions are unchanged.
+- **App:** each test shows its source note and a link to its source.
+
 ## Step 2: ready for user testing
 
 - **Multiple users:** a name picker at the top, with no passwords. Scores are saved with a `user` column, and each tester sees only their own data. Names that differ only by case ("sam" / "Sam") count as the same person. Score files from step 1 get the `user` column added automatically, with old rows labelled "Unknown".

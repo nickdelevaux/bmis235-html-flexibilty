@@ -112,6 +112,8 @@ with st.form("log_scores"):
         st.markdown("\n".join(f"{i}. {step}" for i, step in enumerate(test.instructions, 1)))
         if test.common_mistakes:
             st.caption(f"**Common mistakes:** {test.common_mistakes}")
+        if test.source_note:
+            st.info(test.source_note, icon="ℹ️")
         if test.source_url and test.source_url != "TODO":
             st.caption(f"[Source]({test.source_url})")
         col_left, col_right = st.columns(2)
