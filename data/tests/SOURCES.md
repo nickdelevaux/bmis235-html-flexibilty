@@ -2,12 +2,33 @@
 
 How each test in `mobility_tests.json` was checked against its source. Checked 2026-12-14.
 
-## Knee-to-wall: NOT CHECKED
+## Knee-to-wall
 
-- **Source:** free full text on PMC, https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/. The PubMed record is https://pubmed.ncbi.nlm.nih.gov/22666642/.
-- **Status:** not read. Both PubMed and PMC show a browser check (reCAPTCHA) to automated tools, so neither the abstract nor the Methods could be read. No citation is given here because it couldn't be confirmed from the page.
-- **Instructions:** unchanged from step 2, written without a source. Every detail is unconfirmed: the half-kneel position, measuring from the big toe, "best of 3", and the common mistakes.
-- **To finish:** paste the Methods section (the procedure for the knee-to-wall or weight-bearing lunge measurement) and the abstract into the chat, or a PDF of the paper.
+- **Source:** Konor MM, Morton S, Eckerson JM, Grindstaff TL (2012). *Reliability of three measures of ankle dorsiflexion range of motion.* International Journal of Sports Physical Therapy 7(3), 279–287. Free full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/
+- **Checked against:** the full-text PDF, Methods ("Weight-Bearing Lunge"), Results, Table 3 and Limitations. PMC itself blocks automated access, so the PDF was uploaded instead.
+- **Population:** 20 healthy adults aged 20–34 (7 men, 13 women), with no lower-limb injury in the past six months. One novice rater, trained for about 3 hours, measured everyone.
+
+**Changed to match the source**
+
+| Detail | Was | Now | Source says |
+|---|---|---|---|
+| Position | Half-kneel facing the wall | Standing lunge facing the wall | "performed in a standing position" |
+| Balance | not stated | Two fingers of each hand on the wall | "allowing contact with the wall using two fingers from each hand" |
+| Footwear | not stated | Barefoot | "All testing was completed with the participant barefoot." |
+| Start point | not stated | Big toe 10 cm from the wall | "the great toe 10 cm away from the wall" |
+| Knee alignment | "Knee caving in" listed as a mistake | Knee in line with the second toe | "directing their knees toward the wall (in line with the second toe)" |
+| Search | "Slide the foot back" | Back 1 cm at a time, or closer 1 cm at a time if the knee can't touch at 10 cm, then fine-tune | "progressed away from the wall 1 cm at a time"; "move his or her foot forward toward the wall 1 cm at a time"; "progressed in smaller increments" |
+| Precision | Nearest cm | Nearest 0.1 cm (the app's input steps by 0.1) | "to the nearest 0.1 cm" |
+| Trials | Best of 3 | 3 practice, then the average of 3 tests | "three practice trials per limb and completed three test trials per limb, with the average of each side" |
+| Common mistake | Heel lift or knee caving in | Heel lifting; film it or have a partner watch | "Heel contact with the ground was monitored by the rater by lightly placing their fingers on the heel … while also visually examining the heel" |
+
+**Measurement error**
+- **The source's figures:** for the tape-measure method, the minimal detectable change (MDC) was 1.5 cm on the right and 1.1 cm on the left (Table 3).
+- **What the app does:** it uses 1.5 cm for both sides, the more cautious figure. A change since the first week that's under 1.5 cm is shown in grey, with the note "Within measurement error, may not be a real change."
+
+**Our variation, not in the source**
+- **Measuring yourself:** in the study a rater watched the heel and read the tape, while our users measure themselves. The source's error figures assume a rater, so self-measurement is probably less precise. The app's source note says so, and the common-mistakes line suggests filming the heel or having a partner watch.
+- **Limits of the study:** the authors say the results can't be generalised "to individuals outside of this age range or to individuals with joint pathology."
 
 ## Back-saver sit-and-reach
 

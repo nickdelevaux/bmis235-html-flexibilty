@@ -21,6 +21,14 @@ class MobilityTest:
     source_note: str
     source_url: str
     higher_is_better: bool = True
+    source_checked: bool = False
+    input_step: float = 0.5
+    # Minimal detectable change from the source: smaller changes may be noise.
+    mdc: float | None = None
+
+    def within_error(self, change: float) -> bool:
+        """True if a change is smaller than the source's minimal detectable change."""
+        return self.mdc is not None and abs(round(change, 1)) < self.mdc
 
 
 def load_tests(path: Path = DEFAULT_TESTS_PATH) -> list[MobilityTest]:
@@ -38,6 +46,9 @@ def load_tests(path: Path = DEFAULT_TESTS_PATH) -> list[MobilityTest]:
                 source_note=item.get("source_note", ""),
                 source_url=item.get("source_url", "TODO"),
                 higher_is_better=item.get("higher_is_better", True),
+                source_checked=item.get("source_checked", False),
+                input_step=float(item.get("input_step", 0.5)),
+                mdc=item.get("mdc"),
             )
         )
     ids = [t.id for t in tests]

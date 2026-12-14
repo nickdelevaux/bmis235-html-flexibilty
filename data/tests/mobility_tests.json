@@ -6,15 +6,19 @@
       "body_area": "ankle",
       "units": "cm",
       "higher_is_better": true,
+      "input_step": 0.1,
+      "mdc": 1.5,
       "instructions": [
-        "Half-kneel facing a wall, tested foot forward.",
-        "Keep that heel flat and push the knee forward to touch the wall.",
-        "Slide the foot back until the knee only just touches.",
-        "Measure big toe to wall in cm. Best of 3, each side."
+        "Barefoot. Lay a tape measure on the floor at right angles to the wall, 0 at the wall. Stand facing the wall with two fingers of each hand on it for balance.",
+        "Put the big toe of the tested foot at 10 cm, heel down. Lunge so your knee touches the wall, keeping it in line with your second toe.",
+        "If the knee touches with the heel down, move the foot back 1 cm and try again. If it can't touch at 10 cm, move the foot closer 1 cm at a time until it can.",
+        "Fine-tune in smaller steps to find the farthest spot where the knee just touches with the heel still down. Score = big toe to wall, to 0.1 cm.",
+        "Do 3 practice tries, then 3 tests, and record the average. Repeat on the other foot."
       ],
-      "common_mistakes": "Letting the heel lift, or the knee cave inward, as it reaches the wall.",
-      "source_note": "",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/"
+      "common_mistakes": "Heel lifting off the floor as the knee reaches the wall. You're testing alone, so film your heel from the side or have a partner watch it.",
+      "source_note": "In the source study, changes under 1.5 cm could be measurement error. That figure comes from healthy adults aged 20–34 measured by a trained rater, so measuring yourself may be less precise.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/",
+      "source_checked": true
     },
     {
       "id": "sit_and_reach",
@@ -22,6 +26,7 @@
       "body_area": "hamstrings",
       "units": "cm",
       "higher_is_better": true,
+      "input_step": 0.5,
       "instructions": [
         "Warm up with about 5 minutes of gentle hamstring and lower-back stretches.",
         "Shoes off. Sit with the tested leg straight, sole flat against a box. Bend the other knee, foot flat on the floor.",
@@ -31,7 +36,8 @@
       ],
       "common_mistakes": "Bending the knee of the straight leg, or lunging forward instead of reaching slowly.",
       "source_note": "Measures hamstring flexibility, not lower back. In the source study it was slightly (not significantly) less valid than the standard two-leg sit-and-reach, and its validity was only weak to moderate, weakest in men. Use it to track your own change over time, not to diagnose tight hamstrings.",
-      "source_url": "https://www.jssm.org/jssm-08-116.xml-Fulltext"
+      "source_url": "https://www.jssm.org/jssm-08-116.xml-Fulltext",
+      "source_checked": true
     },
     {
       "id": "shoulder_reach",
@@ -39,6 +45,7 @@
       "body_area": "shoulder",
       "units": "cm",
       "higher_is_better": true,
+      "input_step": 1.0,
       "instructions": [
         "Warm up gently, then practise the movement twice.",
         "Standing, reach one hand over that shoulder and down the middle of your back, palm on your back, fingers pointing down.",
@@ -48,7 +55,8 @@
       ],
       "common_mistakes": "Forcing the reach past a comfortable stretch. Stop if you feel pain.",
       "source_note": "From the Senior Fitness Test, which was designed for adults aged 60 and over. The protocol records one best score; recording left and right separately is our variation. Its published norms are for ages 60–94, so use your scores to track your own progress, not to compare against norms.",
-      "source_url": "https://www.topendsports.com/testing/tests/back-scratch.htm"
+      "source_url": "https://www.topendsports.com/testing/tests/back-scratch.htm",
+      "source_checked": true
     }
   ]
 }

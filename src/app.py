@@ -118,10 +118,12 @@ with st.form("log_scores"):
             st.caption(f"[Source]({test.source_url})")
         col_left, col_right = st.columns(2)
         left = col_left.number_input(
-            f"Left ({test.units})", value=None, step=0.5, format="%.1f", key=f"{test.id}_left"
+            f"Left ({test.units})", value=None, step=test.input_step, format="%.1f",
+            key=f"{test.id}_left",
         )
         right = col_right.number_input(
-            f"Right ({test.units})", value=None, step=0.5, format="%.1f", key=f"{test.id}_right"
+            f"Right ({test.units})", value=None, step=test.input_step, format="%.1f",
+            key=f"{test.id}_right",
         )
         entries[test.id] = (left, right)
     notes = st.text_input("Notes (optional)", placeholder="e.g. tested after a run, felt stiff")
@@ -224,11 +226,20 @@ for tab, test in zip(tabs, TESTS):
             st.info(f"No {test.name} scores yet.")
             continue
 
+        # Changes smaller than the source's measurement error are shown in grey,
+        # so they don't look like real gains or losses.
+        has_trend = summary.weeks_logged > 1
+        noisy = {
+            "Left": has_trend and test.within_error(summary.change_left),
+            "Right": has_trend and test.within_error(summary.change_right),
+        }
         m1, m2, m3 = st.columns(3)
         m1.metric("Left (latest)", f"{summary.latest_left:g} {test.units}",
-                  delta=f"{summary.change_left:+g} since first week")
+                  delta=f"{summary.change_left:+.1f} since first week",
+                  delta_color="off" if noisy["Left"] else "normal")
         m2.metric("Right (latest)", f"{summary.latest_right:g} {test.units}",
-                  delta=f"{summary.change_right:+g} since first week")
+                  delta=f"{summary.change_right:+.1f} since first week",
+                  delta_color="off" if noisy["Right"] else "normal")
         m3.metric("Left/right gap", f"{summary.latest_asymmetry:g} {test.units}")
 
         chart = (
@@ -246,8 +257,15 @@ for tab, test in zip(tabs, TESTS):
             )
         )
         st.altair_chart(chart, use_container_width=True)
-        if summary.weeks_logged == 1:
+        if not has_trend:
             st.caption("Log another week to see a trend line.")
+        elif any(noisy.values()):
+            sides = " and ".join(side for side, flag in noisy.items() if flag)
+            st.info(
+                f"{sides}: Within measurement error, may not be a real change. "
+                f"Changes under {test.mdc:g} {test.units} can be measurement noise.",
+                icon="📏",
+            )
 
 with st.expander("My logged entries"):
     table = scores.assign(

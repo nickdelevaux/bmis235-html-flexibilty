@@ -1,5 +1,24 @@
 # Changes
 
+## Step 4: knee-to-wall checked against Konor et al. (2012)
+
+Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md).
+
+- **Instructions rewritten to match the paper's Methods:**
+  - a standing lunge (it was half-kneeling)
+  - barefoot, two fingers of each hand on the wall, starting with the big toe 10 cm from the wall
+  - the knee kept in line with the second toe
+  - 1 cm steps, then fine-tuning
+  - scored to 0.1 cm, as the average of 3 tests after 3 practice tries (it was "best of 3")
+- **Common mistake:** heel lifting. Because users test alone, it tells them to film their heel from the side or have a partner watch.
+- **Source note in the app:** the 1.5 cm error figure comes from healthy 20–34-year-olds measured by a trained rater, so measuring yourself may be less precise.
+- **Measurement-error note on the progress chart:** when a side's change since the first week is under 1.5 cm, the change shows in grey and the chart says "Within measurement error, may not be a real change." This applies to knee-to-wall only, the one test with a source error figure.
+- **`source_url`** is now the PMC full text.
+- **New fields in `mobility_tests.json`:**
+  - `source_checked`: all 3 tests are now checked
+  - `mdc`: knee-to-wall only, 1.5
+  - `input_step`: 0.1 cm for knee-to-wall, 0.5 cm for sit-and-reach and 1 cm for back scratch, matching each source's precision
+
 ## Step 3: test instructions checked against sources
 
 Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md).
@@ -14,7 +33,7 @@ Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md)
   - Practise twice, test twice, keep the better score, nearest cm.
   - Added the hand positions, a helper to measure, and stopping if it hurts.
   - Added an app note: it's a senior (60+) protocol, recording each side separately is our variation, and scores are for personal progress, not norms.
-- **Knee-to-wall:** `source_url` now points to the free full text on PMC (PMC3362988), but the test is **not checked yet**. PubMed and PMC both block automated access, so the instructions are unchanged.
+- **Knee-to-wall:** at this step its `source_url` pointed to the PMC full text, but the test wasn't checked yet. It was checked in step 4.
 - **App:** each test shows its source note and a link to its source.
 
 ## Step 2: ready for user testing

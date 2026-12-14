@@ -215,3 +215,34 @@ def test_answered_this_week(tmp_path):
     assert answered_this_week(path, "Sam", TODAY)
     assert not answered_this_week(path, "Alex", TODAY)
     assert not answered_this_week(path, "Sam", date(2026, 12, 7))
+
+
+def test_all_tests_checked_against_sources():
+    for t in load_tests():
+        assert t.source_checked, f"{t.id} instructions not checked against source"
+
+
+def test_knee_to_wall_matches_konor_2012():
+    k = {t.id: t for t in load_tests()}["knee_to_wall"]
+    assert k.source_url == "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/"
+    assert k.mdc == 1.5
+    assert k.input_step == 0.1
+    text = " ".join(k.instructions)
+    assert "10 cm" in text and "average" in text and "0.1 cm" in text
+    assert "Heel lifting" in k.common_mistakes
+    assert "film your heel" in k.common_mistakes and "partner" in k.common_mistakes
+
+
+@pytest.mark.parametrize("change,noisy", [
+    (0, True), (1.4, True), (-1.4, True), (1.49999, False),  # rounds to 1.5
+    (1.5, False), (-2.0, False),
+])
+def test_within_error_uses_mdc(change, noisy):
+    k = {t.id: t for t in load_tests()}["knee_to_wall"]
+    assert k.within_error(change) is noisy
+
+
+def test_within_error_off_without_mdc():
+    sit = {t.id: t for t in load_tests()}["sit_and_reach"]
+    assert sit.mdc is None
+    assert sit.within_error(0.1) is False

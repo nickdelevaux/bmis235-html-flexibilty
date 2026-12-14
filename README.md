@@ -31,6 +31,7 @@ Run all commands from the project root.
 - **Each test has a left and a right score.** The side is the foot tested (knee-to-wall), the straight leg (sit-and-reach), or the arm reaching over the shoulder (shoulder reach).
 - **Weeks start on Monday.** If you log a test twice in one week, the later entry counts.
 - **The streak** counts consecutive weeks with at least one test logged. A banner shows whether this week is logged yet and how many days are left, so a streak never looks active after someone stops.
+- **Small changes are flagged.** For knee-to-wall, a change under 1.5 cm since your first week is shown in grey with "Within measurement error, may not be a real change". That's the error figure from the source study.
 - **Scores can be dated up to 7 days back,** so you can log a test you did a few days ago, but you can't backfill weeks you skipped.
 
 ## Testers and data
