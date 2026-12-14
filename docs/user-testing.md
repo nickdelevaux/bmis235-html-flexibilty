@@ -1,13 +1,22 @@
 # User testing
 
-Notes from sessions with recreational athletes. One section per session.
+Copy the template below for each session. This repo is public, so use a first name or a code (T1, T2…) for the tester, not their full name.
 
-## Template
+App answers to "What made it hard to do your mobility work this week?" are saved in `data/user/feedback.csv`.
 
-- **Date:**
-- **Participant:** (sport, how often they train; no names)
-- **Task(s) given:**
-- **What they did:**
-- **Quotes:**
-- **Problems found:**
-- **Changes to make:** (link to docs/changes.md)
+---
+
+## Session: [tester name], [date]
+
+**Tester name:**
+
+**Date:**
+
+**What they did:**
+
+**Where they got stuck:**
+
+**Quotes:**
+> 
+
+**What I'll change:**

@@ -67,6 +67,29 @@ def summarize(weekly_for_test: pd.DataFrame) -> TestSummary | None:
 
 
 @dataclass(frozen=True)
+class WeekStatus:
+    logged: bool
+    days_left: int  # days left in this week, counting today (Sunday = 1)
+    week_start: date
+
+    @property
+    def message(self) -> str:
+        if self.logged:
+            return "Logged this week ✓"
+        if self.days_left == 1:
+            return "Not logged yet this week, today is the last day"
+        return f"Not logged yet this week, {self.days_left} days left"
+
+
+def week_status(scores: pd.DataFrame, today: date | None = None) -> WeekStatus:
+    """Whether any test has been logged in the current (Monday-Sunday) week."""
+    today = today or date.today()
+    start = week_start(today)
+    logged = bool(len(scores)) and any(week_start(d) == start for d in scores["date"])
+    return WeekStatus(logged=logged, days_left=7 - today.weekday(), week_start=start)
+
+
+@dataclass(frozen=True)
 class Consistency:
     current_streak: int  # consecutive weeks with any test logged, up to this week
     weeks_logged_recent: int  # weeks with any test logged in the last `window` weeks

@@ -7,12 +7,12 @@
       "units": "cm",
       "higher_is_better": true,
       "instructions": [
-        "Kneel facing a wall in a half-kneeling lunge with the tested foot forward.",
-        "Keeping the heel flat on the floor, drive the knee forward until it touches the wall.",
-        "Move the foot back in small steps and repeat until the knee can only just touch the wall without the heel lifting.",
-        "Measure the distance from the tip of the big toe to the wall in centimetres.",
-        "Record the best of 3 attempts. Test both sides; the side is the foot being tested."
+        "Half-kneel facing a wall, tested foot forward.",
+        "Keep that heel flat and push the knee forward to touch the wall.",
+        "Slide the foot back until the knee only just touches.",
+        "Measure big toe to wall in cm. Best of 3, each side."
       ],
+      "common_mistakes": "Letting the heel lift, or the knee cave inward, as it reaches the wall.",
       "source_url": "TODO"
     },
     {
@@ -22,11 +22,12 @@
       "units": "cm",
       "higher_is_better": true,
       "instructions": [
-        "Sit on the floor with the tested leg straight and the sole of that foot flat against a box or step. Bend the other knee with that foot flat on the floor.",
-        "Place one hand on top of the other and slowly reach forward along the straight leg as far as you can, keeping the knee straight. Hold for 2 seconds.",
-        "Measure the distance of your fingertips relative to your toes: positive if you reach past your toes, negative if you stop short, 0 if you just touch them.",
-        "Warm up first, do not bounce, and record the best of 3 attempts. Test both sides; the side is the straight leg."
+        "Sit with the tested leg straight, sole flat against a box or step. Bend the other knee.",
+        "Hands stacked, reach slowly along the straight leg and hold 2 seconds.",
+        "Measure fingertips to toes: + past toes, − short of toes, 0 touching.",
+        "Warm up first. Best of 3, each side."
       ],
+      "common_mistakes": "Bending the knee of the straight leg, or bouncing to reach further.",
       "source_url": "TODO"
     },
     {
@@ -36,12 +37,12 @@
       "units": "cm",
       "higher_is_better": true,
       "instructions": [
-        "Stand tall. Reach one hand over the same shoulder and down your back, palm facing your back.",
-        "Reach the other hand behind your lower back and up, palm facing out.",
-        "Try to bring the middle fingers of both hands together without straining.",
-        "Measure the distance between the middle fingertips: positive if they overlap, negative if there is a gap, 0 if they just touch.",
-        "Record the best of 2 attempts. Test both sides; the side is the arm reaching over the shoulder."
+        "Stand tall. Reach one hand over that shoulder and down your back.",
+        "Reach the other hand behind your lower back and up.",
+        "Bring the middle fingers toward each other without straining.",
+        "Measure between fingertips: + overlap, − gap, 0 touching. Best of 2, each side."
       ],
+      "common_mistakes": "Recording the wrong side: the side is the arm reaching over the shoulder.",
       "source_url": "TODO"
     }
   ]
