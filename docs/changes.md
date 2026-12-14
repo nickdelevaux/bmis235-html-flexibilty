@@ -14,7 +14,7 @@ Full details and quotes are in [data/tests/SOURCES.md](../data/tests/SOURCES.md)
   - Practise twice, test twice, keep the better score, nearest cm.
   - Added the hand positions, a helper to measure, and stopping if it hurts.
   - Added an app note: it's a senior (60+) protocol, recording each side separately is our variation, and scores are for personal progress, not norms.
-- **Knee-to-wall:** source URL added, but **not checked yet**, because PubMed blocks automated access. The instructions are unchanged.
+- **Knee-to-wall:** `source_url` now points to the free full text on PMC (PMC3362988), but the test is **not checked yet**. PubMed and PMC both block automated access, so the instructions are unchanged.
 - **App:** each test shows its source note and a link to its source.
 
 ## Step 2: ready for user testing

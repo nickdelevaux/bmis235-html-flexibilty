@@ -4,10 +4,10 @@ How each test in `mobility_tests.json` was checked against its source. Checked 2
 
 ## Knee-to-wall: NOT CHECKED
 
-- **Source:** https://pubmed.ncbi.nlm.nih.gov/22666642/
-- **Status:** not read. PubMed and PMC show a browser check (reCAPTCHA) to automated tools, so the page couldn't be read.
+- **Source:** free full text on PMC, https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/. The PubMed record is https://pubmed.ncbi.nlm.nih.gov/22666642/.
+- **Status:** not read. Both PubMed and PMC show a browser check (reCAPTCHA) to automated tools, so neither the abstract nor the Methods could be read. No citation is given here because it couldn't be confirmed from the page.
 - **Instructions:** unchanged from step 2, written without a source. Every detail is unconfirmed: the half-kneel position, measuring from the big toe, "best of 3", and the common mistakes.
-- **To finish:** paste the abstract and the methods section (test procedure) into the chat, or a PDF of the paper.
+- **To finish:** paste the Methods section (the procedure for the knee-to-wall or weight-bearing lunge measurement) and the abstract into the chat, or a PDF of the paper.
 
 ## Back-saver sit-and-reach
 
