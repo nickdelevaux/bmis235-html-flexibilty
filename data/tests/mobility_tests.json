@@ -1,0 +1,48 @@
+{
+  "tests": [
+    {
+      "id": "knee_to_wall",
+      "name": "Knee-to-wall (ankle dorsiflexion)",
+      "body_area": "ankle",
+      "units": "cm",
+      "higher_is_better": true,
+      "instructions": [
+        "Kneel facing a wall in a half-kneeling lunge with the tested foot forward.",
+        "Keeping the heel flat on the floor, drive the knee forward until it touches the wall.",
+        "Move the foot back in small steps and repeat until the knee can only just touch the wall without the heel lifting.",
+        "Measure the distance from the tip of the big toe to the wall in centimetres.",
+        "Record the best of 3 attempts. Test both sides; the side is the foot being tested."
+      ],
+      "source_url": "TODO"
+    },
+    {
+      "id": "sit_and_reach",
+      "name": "Sit-and-reach (single-leg / back-saver)",
+      "body_area": "hamstrings and lower back",
+      "units": "cm",
+      "higher_is_better": true,
+      "instructions": [
+        "Sit on the floor with the tested leg straight and the sole of that foot flat against a box or step. Bend the other knee with that foot flat on the floor.",
+        "Place one hand on top of the other and slowly reach forward along the straight leg as far as you can, keeping the knee straight. Hold for 2 seconds.",
+        "Measure the distance of your fingertips relative to your toes: positive if you reach past your toes, negative if you stop short, 0 if you just touch them.",
+        "Warm up first, do not bounce, and record the best of 3 attempts. Test both sides; the side is the straight leg."
+      ],
+      "source_url": "TODO"
+    },
+    {
+      "id": "shoulder_reach",
+      "name": "Shoulder reach behind back (back scratch)",
+      "body_area": "shoulder",
+      "units": "cm",
+      "higher_is_better": true,
+      "instructions": [
+        "Stand tall. Reach one hand over the same shoulder and down your back, palm facing your back.",
+        "Reach the other hand behind your lower back and up, palm facing out.",
+        "Try to bring the middle fingers of both hands together without straining.",
+        "Measure the distance between the middle fingertips: positive if they overlap, negative if there is a gap, 0 if they just touch.",
+        "Record the best of 2 attempts. Test both sides; the side is the arm reaching over the shoulder."
+      ],
+      "source_url": "TODO"
+    }
+  ]
+}
