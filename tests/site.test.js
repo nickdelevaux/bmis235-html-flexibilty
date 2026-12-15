@@ -92,6 +92,10 @@ test("home page: problem, solution, did it work, footer, in that order", () => {
   assert.doesNotMatch(results, /Placeholder|class="fill-in"/);
   // The third section's changes are a list.
   assert.equal((results.match(/<li>/g) ?? []).length, 4);
+  // "Start presentation" button, before THE PROBLEM in the page, linking to present/.
+  const start = html.match(/<a class="btn start-presentation" href="([^"]+)"><span aria-hidden="true">▶<\/span> Start presentation<\/a>/);
+  assert.ok(start && html.indexOf(start[0]) < order[0]);
+  assert.equal(resolve("index.html", start[1]), "present/index.html");
   // Footer: name, Presentation and the GitHub repo.
   const footer = html.slice(html.indexOf("<footer"));
   assert.match(footer, /Nick Delevaux/);
