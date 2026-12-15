@@ -29,20 +29,20 @@
         "folder": "assets/tests/knee-to-wall/",
         "photos": [
           {
-            "file": "start.jpg",
+            "file": "start.svg",
             "label": "Start",
-            "alt": "Start position: standing barefoot facing a wall, big toe 10 cm from the wall, two fingers of each hand on the wall."
+            "alt": "Diagram, side view: barefoot person facing a wall with two fingers of each hand on it, big toe 10 cm from the wall on a floor tape that starts at 0 at the wall."
           },
           {
-            "file": "final.jpg",
+            "file": "final.svg",
             "label": "Final position",
-            "alt": "Final position: knee just touching the wall, in line with the second toe, heel flat on the floor."
+            "alt": "Diagram, side view: lunge with the knee just touching the wall over the second toe and the heel flat on the floor. The score is the distance from the big toe to the wall."
           }
         ],
         "mistake": {
-          "file": "mistake-heel-lift.jpg",
+          "file": "mistake-heel-lift.svg",
           "label": "Mistake: heel lifts",
-          "alt": "Common mistake: the heel lifts off the floor as the knee reaches the wall."
+          "alt": "Diagram of a mistake, marked in red with an X: the heel lifts off the floor as the knee reaches the wall, so the score does not count."
         },
         "video": {
           "file": "demo.mp4",
@@ -81,20 +81,20 @@
         "folder": "assets/tests/sit-and-reach/",
         "photos": [
           {
-            "file": "start.jpg",
+            "file": "start.svg",
             "label": "Start",
-            "alt": "Start position: sitting with one leg straight and its sole flat against a box, the other knee bent with the foot flat on the floor."
+            "alt": "Diagram, side view: sitting shoes off, one leg straight with its sole flat against a box, the other knee bent with the foot flat. A ruler on the box reads 0 at the foot."
           },
           {
-            "file": "final.jpg",
+            "file": "final.svg",
             "label": "Final position",
-            "alt": "Final position: hands stacked, reaching forward along a ruler on the box with the straight knee kept straight."
+            "alt": "Diagram, side view: hands stacked, reaching slowly along the ruler with the straight knee kept straight. Fingertips past the foot score plus, short of it minus."
           }
         ],
         "mistake": {
-          "file": "mistake-knee-bend.jpg",
+          "file": "mistake-knee-bend.svg",
           "label": "Mistake: knee bends",
-          "alt": "Common mistake: the knee of the straight leg bends while reaching forward."
+          "alt": "Diagram of a mistake, marked in red with an X: the knee of the straight leg bends during the reach, which makes the reach look better than it is."
         },
         "video": {
           "file": "demo.mp4",
@@ -133,20 +133,20 @@
         "folder": "assets/tests/back-scratch/",
         "photos": [
           {
-            "file": "start.jpg",
+            "file": "start.svg",
             "label": "Start",
-            "alt": "Start position: standing, one hand reaching over the shoulder down the back, the other hand behind the lower back reaching up."
+            "alt": "Diagram, view from behind: one hand reaching over the shoulder down the back, palm on the back, and the other hand reaching up from below, palm out."
           },
           {
-            "file": "final.jpg",
+            "file": "final.svg",
             "label": "Final position",
-            "alt": "Final position: middle fingers reaching toward each other behind the back while a helper measures the gap or overlap."
+            "alt": "Diagram, view from behind: middle fingers reaching toward each other behind the back while a helper measures the gap with a ruler: plus for overlap, minus for a gap."
           }
         ],
         "mistake": {
-          "file": "mistake-forcing.jpg",
+          "file": "mistake-forcing.svg",
           "label": "Mistake: forcing it",
-          "alt": "Common mistake: straining to force the hands together past a comfortable stretch."
+          "alt": "Diagram of a mistake, marked in red with an X: forcing the hands together, with the back arching and a shoulder hiking. Stop at a comfortable stretch."
         },
         "video": {
           "file": "demo.mp4",

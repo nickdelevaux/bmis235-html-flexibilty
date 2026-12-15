@@ -70,15 +70,22 @@ test("stretches.json has stretches for each test's related muscles", () => {
   }
 });
 
-test("each test has 3 short steps, a score hint and labelled media slots", () => {
+test("each test has 3 short steps, a score hint and 3 diagrams that exist", () => {
   for (const t of TESTS.tests) {
     assert.equal(t.quick_steps.length, 3, `${t.id} should have 3 quick steps`);
     for (const step of t.quick_steps) assert.ok(step.length <= 90, `${t.id} step too long: ${step}`);
     assert.ok(t.score_hint);
     const slots = [...t.media.photos, t.media.mistake];
     for (const slot of slots) {
-      assert.match(slot.file, /^[\w-]+\.jpg$/);
+      assert.match(slot.file, /^[\w-]+\.(svg|jpg)$/);
       assert.ok(slot.alt.length > 20, `${t.id}/${slot.file} needs real alt text`);
+      const path = new URL(`../${t.media.folder}${slot.file}`, import.meta.url);
+      assert.ok(existsSync(path), `${t.media.folder}${slot.file} missing`);
+      if (slot.file.endsWith(".svg")) {
+        const svg = readFileSync(path, "utf8");
+        assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 400 300"/);
+        assert.match(svg, /<title id="t">[^<]+<\/title>/);
+      }
       assert.ok(slot.label);
     }
     assert.equal(t.media.video.file, "demo.mp4");
@@ -87,7 +94,12 @@ test("each test has 3 short steps, a score hint and labelled media slots", () =>
   const knee = TESTS.tests[0].media;
   assert.equal(knee.folder, "assets/tests/knee-to-wall/");
   assert.deepEqual([...knee.photos.map((p) => p.file), knee.mistake.file],
-    ["start.jpg", "final.jpg", "mistake-heel-lift.jpg"]);
+    ["start.svg", "final.svg", "mistake-heel-lift.svg"]);
+  // Mistake diagrams are the ones drawn in red with an X badge.
+  for (const t of TESTS.tests) {
+    const svg = readFileSync(new URL(`../${t.media.folder}${t.media.mistake.file}`, import.meta.url), "utf8");
+    assert.ok(svg.includes("#dc2626"), `${t.id} mistake should be red`);
+  }
 });
 
 test("every stretch shown has its start and end images copied locally", () => {

@@ -85,36 +85,31 @@ input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-v
 .source-link { font-size: 0.875rem; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
-/* Photos next to the 3 quick steps; stacked on narrow screens. */
+/* Diagrams across the top, then the 3 quick steps beside the common mistake. */
 .test-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-areas: "gallery steps" "video steps";
-  gap: 1rem 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "gallery gallery" "steps mistake" "video video";
+  gap: 0.75rem 1.25rem;
   align-items: start;
 }
 .test-layout .gallery { grid-area: gallery; }
-.test-layout .video-slot { grid-area: video; margin-top: 0; }
-.test-layout .test-steps { grid-area: steps; }
-.quick-steps { font-size: 1.05rem; }
+.test-layout .quick-steps { grid-area: steps; margin: 0; }
+.test-layout .mistake { grid-area: mistake; }
+.test-layout .video-slot { grid-area: video; }
+.quick-steps { font-size: 1.05rem; padding-left: 1.4rem; }
 .quick-steps li { margin-bottom: 0.4rem; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.mistake { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-text); font-size: 0.9rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.mistake { padding: 0.6rem 0.75rem; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-text); font-size: 0.9rem; }
 .mistake p { margin: 0 0 0.5rem; }
-.mistake-photo { max-width: 220px; }
-.mistake-photo .placeholder { font-size: 0.8rem; }
 .score-hint { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0; }
 
 figure { margin: 0; }
 figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
-.media-frame { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #eef0f3; }
-/* object-fit: contain shows the whole photo, so a heel or knee is never cropped. */
+.media-frame { display: block; position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; }
+/* object-fit: contain shows the whole image, so a heel or label is never cropped. */
 .media-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.placeholder { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 0.5rem; font-size: 0.85rem; color: var(--muted); border: 2px dashed var(--border); border-radius: var(--radius); }
-/* The img stays in the layout (not display:none) so lazy loading still fires. */
-.media-slot.is-missing img { opacity: 0; }
-.media-slot.is-missing .placeholder { display: flex; }
-.video-slot { margin-top: 0.75rem; }
+.media-frame:focus-visible { outline: 3px solid var(--left); outline-offset: 2px; }
 .video-slot video { width: 100%; border-radius: var(--radius); background: #000; }
 
 .more-details { font-size: 0.92rem; margin-top: 0.5rem; }
@@ -149,7 +144,9 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 
 @media (max-width: 600px) {
-  .test-layout { grid-template-columns: 1fr; grid-template-areas: "gallery" "steps" "video"; }
+  /* One diagram per row, so the labels inside are big enough to read. */
+  .test-layout { grid-template-columns: 1fr; grid-template-areas: "gallery" "steps" "mistake" "video"; }
+  .gallery { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

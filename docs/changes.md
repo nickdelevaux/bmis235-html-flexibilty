@@ -1,5 +1,19 @@
 # Changes
 
+## Step 7: diagrams instead of photos
+
+- **Diagrams:** the 9 test images (start, final and mistake for each test) are now simple SVG diagrams rather than photos that were still to come.
+  - Knee-to-wall and sit-and-reach are side views; back scratch is drawn from behind.
+  - Each shows the wall, tape or ruler, with labels on the key points ("Heel stays down", "Knee just touches the wall, over the 2nd toe").
+  - Mistakes are drawn in red with an X.
+  - All 9 come from one script, `scripts/draw-test-diagrams.mjs` (run with `npm run draw:diagrams`), so the style stays consistent.
+- **Data:** file names in `mobility_tests.json` changed from `.jpg` to `.svg`, and the alt text now describes each diagram.
+- **Placeholders removed:** the "Photo coming soon" placeholders and their code are gone. A missing demo video is still hidden.
+- **Layout:** each diagram's labels need room to be readable.
+  - Phones: diagrams are one per row (about 330 px wide).
+  - Wider screens: start and final sit side by side, with the 3 steps beside the mistake below them.
+  - Tapping a diagram opens it full size for zooming.
+
 ## Step 6: more visual, fewer words
 
 - **Short steps:** each test shows 3 short steps next to its photos. The checked protocol hasn't changed. It's still in `instructions`, now under a closed **More details** section with the source note, measurement-error note and source link. The new short steps are in `quick_steps`.

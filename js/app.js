@@ -195,22 +195,15 @@ function relatedStretches(test) {
 const STRETCH_IMAGE_DIR = "assets/stretches/";
 
 /**
- * A photo with a "Photo coming soon" placeholder until the file loads.
- * Listeners go on before src is set, so a cached image can't load unseen.
- * (On a host that answers missing files with an HTML page, the image fails
- * to decode and the placeholder stays, which is what we want.)
+ * A test diagram (or photo). It links to the full-size file so it can be
+ * opened and zoomed on a phone. width/height reserve its 4:3 space.
  */
 function photoSlot(folder, slot, extraClass = "") {
-  const img = el("img", { alt: slot.alt, loading: "lazy", decoding: "async" });
-  const figure = el("figure", { class: `media-slot is-missing ${extraClass}`.trim() },
-    el("div", { class: "media-frame" },
-      img,
-      el("div", { class: "placeholder", text: "📷 Photo coming soon" })),
+  const src = folder + slot.file;
+  return el("figure", { class: `media-slot ${extraClass}`.trim() },
+    el("a", { class: "media-frame", href: src, target: "_blank", rel: "noopener" },
+      el("img", { src, alt: slot.alt, loading: "lazy", decoding: "async", width: 400, height: 300 })),
     el("figcaption", { text: slot.label }));
-  img.addEventListener("load", () => figure.classList.remove("is-missing"));
-  img.addEventListener("error", () => img.setAttribute("aria-hidden", "true"));
-  img.src = folder + slot.file;
-  return figure;
 }
 
 /**
@@ -289,18 +282,17 @@ function buildTestFields() {
     const block = el("div", { class: "test-block", id: `test-${test.id}` });
     block.append(
       el("h3", { text: test.name }),
-      // Grid areas put the video under the photos on wide screens and after
-      // the steps on phones, so the instructions come first.
+      // Diagrams first, then the steps beside the common mistake on wide
+      // screens; everything stacks on phones. The optional video comes last.
       el("div", { class: "test-layout" },
         el("div", { class: "gallery" }, (media.photos ?? []).map((slot) => photoSlot(folder, slot))),
-        media.video ? videoSlot(folder, media.video, block) : null,
-        el("div", { class: "test-steps" },
-          el("ol", { class: "quick-steps" }, (test.quick_steps ?? test.instructions).map((step) => el("li", { text: step }))),
-          test.common_mistakes
-            ? el("div", { class: "mistake" },
-                el("p", {}, el("strong", { text: "⚠️ Common mistake: " }), test.common_mistakes),
-                media.mistake ? photoSlot(folder, media.mistake, "mistake-photo") : null)
-            : null)),
+        el("ol", { class: "quick-steps" }, (test.quick_steps ?? test.instructions).map((step) => el("li", { text: step }))),
+        test.common_mistakes
+          ? el("div", { class: "mistake" },
+              el("p", {}, el("strong", { text: "⚠️ Common mistake: " }), test.common_mistakes),
+              media.mistake ? photoSlot(folder, media.mistake, "mistake-photo") : null)
+          : null,
+        media.video ? videoSlot(folder, media.video, block) : null),
       test.score_hint ? el("p", { class: "score-hint", text: test.score_hint }) : null,
       el("div", { class: "sides" },
         ["left", "right"].map((side) => {
