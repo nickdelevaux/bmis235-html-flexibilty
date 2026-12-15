@@ -1,6 +1,6 @@
 // Run with: npm test   (or: node --test tests/*.test.js)
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -67,6 +67,50 @@ test("stretches.json has stretches for each test's related muscles", () => {
   for (const t of TESTS.tests) {
     const n = stretches.exercises.filter((e) => e.primaryMuscles.some((m) => t.related_muscles.includes(m)));
     assert.ok(n.length > 0, `${t.id} has no related stretches`);
+  }
+});
+
+test("each test has 3 short steps, a score hint and 3 diagrams that exist", () => {
+  for (const t of TESTS.tests) {
+    assert.equal(t.quick_steps.length, 3, `${t.id} should have 3 quick steps`);
+    for (const step of t.quick_steps) assert.ok(step.length <= 90, `${t.id} step too long: ${step}`);
+    assert.ok(t.score_hint);
+    const slots = [...t.media.photos, t.media.mistake];
+    for (const slot of slots) {
+      assert.match(slot.file, /^[\w-]+\.(svg|jpg)$/);
+      assert.ok(slot.alt.length > 20, `${t.id}/${slot.file} needs real alt text`);
+      const path = new URL(`../${t.media.folder}${slot.file}`, import.meta.url);
+      assert.ok(existsSync(path), `${t.media.folder}${slot.file} missing`);
+      if (slot.file.endsWith(".svg")) {
+        const svg = readFileSync(path, "utf8");
+        assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 400 300"/);
+        assert.match(svg, /<title id="t">[^<]+<\/title>/);
+      }
+      assert.ok(slot.label);
+    }
+    assert.equal(t.media.video.file, "demo.mp4");
+    assert.ok(existsSync(new URL(`../${t.media.folder}`, import.meta.url)), `${t.media.folder} missing`);
+  }
+  const knee = TESTS.tests[0].media;
+  assert.equal(knee.folder, "assets/tests/knee-to-wall/");
+  assert.deepEqual([...knee.photos.map((p) => p.file), knee.mistake.file],
+    ["start.svg", "final.svg", "mistake-heel-lift.svg"]);
+  // Mistake diagrams are the ones drawn in red with an X badge.
+  for (const t of TESTS.tests) {
+    const svg = readFileSync(new URL(`../${t.media.folder}${t.media.mistake.file}`, import.meta.url), "utf8");
+    assert.ok(svg.includes("#dc2626"), `${t.id} mistake should be red`);
+  }
+});
+
+test("every stretch shown has its start and end images copied locally", () => {
+  const stretches = JSON.parse(readFileSync(new URL("../data/exercises/stretches.json", import.meta.url)));
+  const muscles = new Set(TESTS.tests.flatMap((t) => t.related_muscles));
+  const shown = stretches.exercises.filter((e) => e.primaryMuscles.some((m) => muscles.has(m)));
+  for (const e of shown) {
+    assert.equal(e.images.length, 2, e.name);
+    for (const img of e.images) {
+      assert.ok(existsSync(new URL(`../assets/stretches/${img}`, import.meta.url)), `missing ${img}: run npm run fetch:images`);
+    }
   }
 });
 

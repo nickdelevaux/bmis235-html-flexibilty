@@ -31,6 +31,10 @@ Then go to http://localhost:8000. Any static server works (for example `npx serv
 
 Charts load Chart.js 4.6.3 from the jsDelivr CDN, pinned with an integrity hash. If the CDN can't be reached, the app still saves scores and shows a message where the chart would be.
 
+## Test diagrams and videos
+
+Each test shows three SVG diagrams in `assets/tests/<test>/`: start, final position and a common mistake. They are drawn by `scripts/draw-test-diagrams.mjs`; after editing it, run `npm run draw:diagrams`. To add an optional demo video, or to swap a diagram for a photo, see [assets/tests/README.md](assets/tests/README.md).
+
 ## Tests
 
 ```bash
@@ -69,10 +73,15 @@ js/
   app.js            page and event handling
   analytics.js      scoring logic: weeks, streaks, validation, CSV (no DOM)
   storage.js        localStorage wrapper
+assets/
+  stretches/        start/end images for the stretches shown (npm run fetch:images)
+  tests/            test diagrams (SVG) and optional demo videos; see assets/tests/README.md
 data/
   exercises/        stretches.json + SOURCE.md (source and license)
   tests/            mobility_tests.json (the 3 tests) + SOURCES.md (source checks)
+scripts/            fetch-stretch-images.mjs, draw-test-diagrams.mjs
 tests/              Node tests (npm test)
+404.html            "not found" page for Cloudflare Pages
 docs/               claim.md, user-testing.md, changes.md
 legacy/             the earlier Python/Streamlit version
 ```

@@ -79,16 +79,49 @@ input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-v
 .alert-info { background: var(--info-bg); color: var(--info-text); }
 .alert-error { background: var(--err-bg); color: var(--err-text); }
 
-.test-block { border-top: 1px solid var(--border); margin-top: 1rem; }
+.test-block { border-top: 1px solid var(--border); margin-top: 1rem; padding-bottom: 0.5rem; }
 .test-block:first-of-type { border-top: 0; }
 .test-block ol { padding-left: 1.4rem; margin: 0.25rem 0; }
-.mistakes { font-size: 0.9rem; color: var(--muted); }
 .source-link { font-size: 0.875rem; }
 .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.stretches { font-size: 0.9rem; margin: 0.5rem 0; }
-.stretches ul { padding-left: 1.2rem; margin: 0.25rem 0; }
-.stretches li details { margin: 0.15rem 0; }
-.stretches li ol { font-size: 0.85rem; color: var(--muted); }
+
+/* Diagrams across the top, then the 3 quick steps beside the common mistake. */
+.test-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "gallery gallery" "steps mistake" "video video";
+  gap: 0.75rem 1.25rem;
+  align-items: start;
+}
+.test-layout .gallery { grid-area: gallery; }
+.test-layout .quick-steps { grid-area: steps; margin: 0; }
+.test-layout .mistake { grid-area: mistake; }
+.test-layout .video-slot { grid-area: video; }
+.quick-steps { font-size: 1.05rem; padding-left: 1.4rem; }
+.quick-steps li { margin-bottom: 0.4rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.mistake { padding: 0.6rem 0.75rem; border-radius: var(--radius); background: var(--warn-bg); color: var(--warn-text); font-size: 0.9rem; }
+.mistake p { margin: 0 0 0.5rem; }
+.score-hint { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0; }
+
+figure { margin: 0; }
+figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+.media-frame { display: block; position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; }
+/* object-fit: contain shows the whole image, so a heel or label is never cropped. */
+.media-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.media-frame:focus-visible { outline: 3px solid var(--left); outline-offset: 2px; }
+.video-slot video { width: 100%; border-radius: var(--radius); background: #000; }
+
+.more-details { font-size: 0.92rem; margin-top: 0.5rem; }
+.more-details h4 { margin: 0.5rem 0 0.25rem; }
+
+.stretches { font-size: 0.92rem; margin: 0.25rem 0; }
+.stretch-list { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 1rem; }
+.stretch-name { font-weight: 600; }
+.stretch-images { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.25rem; }
+.stretch-images img { width: 100%; height: auto; border-radius: var(--radius); background: #eef0f3; }
+.stretch-steps { font-size: 0.85rem; color: var(--muted); }
+.stretch-steps summary { margin: 0.25rem 0; }
 
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
 .metric-label { font-size: 0.875rem; color: var(--muted); }
@@ -110,7 +143,14 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 
 footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
 
+@media (max-width: 600px) {
+  /* One diagram per row, so the labels inside are big enough to read. */
+  .test-layout { grid-template-columns: 1fr; grid-template-areas: "gallery" "steps" "mistake" "video"; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 480px) {
   h1 { font-size: 1.8rem; }
   .sides { gap: 0.5rem; }
+  .card { padding: 0.75rem 0.85rem 1rem; }
 }

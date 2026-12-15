@@ -4,6 +4,8 @@
   "type": "module",
   "description": "Static mobility tracker. No build step and no dependencies; package.json only enables ES modules for the Node tests.",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "fetch:images": "node scripts/fetch-stretch-images.mjs",
+    "draw:diagrams": "node scripts/draw-test-diagrams.mjs"
   }
 }

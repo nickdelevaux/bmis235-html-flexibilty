@@ -1,5 +1,33 @@
 # Changes
 
+## Step 7: diagrams instead of photos
+
+- **Diagrams:** the 9 test images (start, final and mistake for each test) are now simple SVG diagrams rather than photos that were still to come.
+  - Knee-to-wall and sit-and-reach are side views; back scratch is drawn from behind.
+  - Each shows the wall, tape or ruler, with labels on the key points ("Heel stays down", "Knee just touches the wall, over the 2nd toe").
+  - Mistakes are drawn in red with an X.
+  - All 9 come from one script, `scripts/draw-test-diagrams.mjs` (run with `npm run draw:diagrams`), so the style stays consistent.
+- **Data:** file names in `mobility_tests.json` changed from `.jpg` to `.svg`, and the alt text now describes each diagram.
+- **Placeholders removed:** the "Photo coming soon" placeholders and their code are gone. A missing demo video is still hidden.
+- **Layout:** each diagram's labels need room to be readable.
+  - Phones: diagrams are one per row (about 330 px wide).
+  - Wider screens: start and final sit side by side, with the 3 steps beside the mistake below them.
+  - Tapping a diagram opens it full size for zooming.
+
+## Step 6: more visual, fewer words
+
+- **Short steps:** each test shows 3 short steps next to its photos. The checked protocol hasn't changed. It's still in `instructions`, now under a closed **More details** section with the source note, measurement-error note and source link. The new short steps are in `quick_steps`.
+- **Score hint:** the trial rule (for example "Average of 3 tries per foot, after 3 practice tries") sits right above the score boxes, so it isn't lost in the details.
+- **Photo slots:** each test has start, final and mistake photos, plus an optional demo video, in `assets/tests/<test>/`. File names and what each should show are in `assets/tests/README.md`.
+  - A missing photo shows "📷 Photo coming soon".
+  - A missing video is hidden.
+  - Videos are muted, looping, `playsinline`, with controls. They aren't autoplayed, and are only requested when the test scrolls near the screen.
+- **Stretch images:** each stretch under "Stretches for this area" shows its start and end images, copied into `assets/stretches/` by `npm run fetch:images`. The stretch's own steps are under "How to do it".
+- **Images:** every image has alt text and `loading="lazy"`. Stretch images load only after their section is opened. Test-photo alt text is in `mobility_tests.json` and describes what each photo should show.
+- **Layout:** photos sit beside the steps on wider screens and stack above them on phones, with any demo video after the steps.
+- **Shorter mistake line** for knee-to-wall: "Heel lifting off the floor. Film your heel from the side or have a partner watch it."
+- **Added `404.html`:** without it, Cloudflare Pages answers missing files, such as photos not added yet, with the app page. The app handles that either way.
+
 ## Step 5: static version for Cloudflare Pages
 
 The app is now plain HTML, CSS and JavaScript at the repo root (`index.html`, `css/`, `js/`), with no build step. The Python/Streamlit version moved to `legacy/` and still runs from there. The simple home page that was at the root moved to `legacy/homepage.html`, and your name is now in the app's footer.

@@ -230,7 +230,7 @@ def test_knee_to_wall_matches_konor_2012():
     text = " ".join(k.instructions)
     assert "10 cm" in text and "average" in text and "0.1 cm" in text
     assert "Heel lifting" in k.common_mistakes
-    assert "film your heel" in k.common_mistakes and "partner" in k.common_mistakes
+    assert "film your heel" in k.common_mistakes.lower() and "partner" in k.common_mistakes
 
 
 @pytest.mark.parametrize("change,noisy", [

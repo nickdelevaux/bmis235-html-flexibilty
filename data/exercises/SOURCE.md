@@ -19,7 +19,9 @@ The dataset is provided "as is", with no warranty. Its instructions are general 
 
 ## Images
 
-Each exercise's `images` entries are paths relative to:
-`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/`
+The app shows the start and end image for each stretch it lists: the two entries in each exercise's `images` array, from the same repository and under the same Unlicense.
 
-They aren't downloaded. The `image_base_url` field in `stretches.json` stores that prefix.
+- **Copied into this repo:** they're in `assets/stretches/`, under the dataset's own paths (for example `assets/stretches/90_90_Hamstring/0.jpg`), so the site doesn't depend on GitHub's raw file server.
+- **Only the stretches the app shows are copied:** those whose primary muscle matches a test's `related_muscles`. That's currently 42 stretches, 84 images, about 3.4 MB.
+- **Re-copying:** run `npm run fetch:images` after changing `related_muscles` in `data/tests/mobility_tests.json`. The script is `scripts/fetch-stretch-images.mjs`, and it skips images already downloaded.
+- **Original location:** `image_base_url` in `stretches.json` still records it, `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/`.
