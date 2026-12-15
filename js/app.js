@@ -23,9 +23,16 @@ import {
   weeklyScores,
   withinError,
 } from "./analytics.js";
-import { StorageUnavailableError, createStore } from "./storage.js";
+import { DEMO_USER, sampleScores } from "./demo.js";
+import { StorageUnavailableError, createStore, memoryStorage } from "./storage.js";
+
+// The app page lives in app/, but data, images and scripts are shared from the
+// site root. Resolve them from this file (js/app.js) so the paths work at
+// /app/, /app and on a local server alike.
+const ROOT = new URL("../", import.meta.url).href;
 
 const NEW_TESTER = "__new__";
+const DEMO_OPTION = "__demo__";
 const FEEDBACK_LABELS = { Other: "Other (tell us)" };
 const SESSION_USER_KEY = "mobility.currentUser";
 
@@ -35,7 +42,10 @@ const state = {
   tests: [],
   testsById: {},
   stretches: [],
-  store: null,
+  store: null,      // the store in use: realStore, or demoStore for the Demo profile
+  realStore: null,  // localStorage: real testers' data
+  demoStore: null,  // in memory: sample data, reset on refresh
+  demo: false,
   user: null,
   activeTab: null,
   chart: null,
@@ -114,8 +124,9 @@ async function init() {
   }
 
   try {
-    state.store = createStore(window.localStorage);
-    state.store.loadScores(); // check storage works now, not on first save
+    state.realStore = createStore(window.localStorage);
+    state.realStore.loadScores(); // check storage works now, not on first save
+    state.store = state.realStore;
   } catch (err) {
     fail(err instanceof StorageUnavailableError || err.name === "SecurityError"
       ? "This browser won't let the app save data (private browsing or blocked storage). Try a normal window in another browser."
@@ -124,7 +135,7 @@ async function init() {
   }
 
   try {
-    const data = await loadJSON("data/tests/mobility_tests.json");
+    const data = await loadJSON(ROOT + "data/tests/mobility_tests.json");
     state.tests = data.tests;
     state.testsById = Object.fromEntries(state.tests.map((t) => [t.id, t]));
   } catch (err) {
@@ -134,7 +145,7 @@ async function init() {
 
   // Stretches are extra: the app works without them.
   try {
-    state.stretches = (await loadJSON("data/exercises/stretches.json")).exercises ?? [];
+    state.stretches = (await loadJSON(ROOT + "data/exercises/stretches.json")).exercises ?? [];
   } catch (err) {
     console.warn("Stretches not loaded:", err);
   }
@@ -146,15 +157,16 @@ async function init() {
 
   show($("who"));
   const remembered = sessionStorage.getItem(SESSION_USER_KEY);
-  if (remembered) state.pendingUser = remembered;
+  // A remembered new name (no scores yet) stays in the list; the demo has its own option.
+  if (remembered && remembered !== DEMO_OPTION) state.pendingUser = remembered;
   renderUserSelect(remembered);
-  selectUser(remembered && userOptions().includes(remembered) ? remembered : null);
+  selectUser(remembered && (remembered === DEMO_OPTION || userOptions().includes(remembered)) ? remembered : null);
 }
 
 // ------------------------------------------------------------ who's testing
 
 function userOptions() {
-  const users = state.store.listUsers();
+  const users = state.realStore.listUsers();
   if (state.pendingUser && !users.includes(state.pendingUser)) {
     users.push(state.pendingUser);
     users.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
@@ -168,14 +180,23 @@ function renderUserSelect(selected) {
     el("option", { value: "", disabled: true, text: "Pick your name" }),
     ...userOptions().map((u) => el("option", { value: u, text: u })),
     el("option", { value: NEW_TESTER, text: "➕ I'm new: add my name" }),
+    el("option", { value: DEMO_OPTION, text: "🧪 Demo (sample data)" }),
   );
-  select.value = selected && userOptions().includes(selected) ? selected : "";
+  select.value = selected && (selected === DEMO_OPTION || userOptions().includes(selected)) ? selected : "";
 }
 
-function selectUser(user) {
+function selectUser(choice) {
+  // The Demo profile uses its own in-memory store, so sample data never mixes
+  // with real testers' saved scores or exports.
+  state.demo = choice === DEMO_OPTION;
+  if (state.demo && !state.demoStore) state.demoStore = createDemoStore();
+  state.store = state.demo ? state.demoStore : state.realStore;
+  const user = state.demo ? DEMO_USER : choice;
   state.user = user;
-  if (user) sessionStorage.setItem(SESSION_USER_KEY, user);
+  if (choice) sessionStorage.setItem(SESSION_USER_KEY, choice);
   else sessionStorage.removeItem(SESSION_USER_KEY);
+  show($("demo-banner"), state.demo);
+  show($("demo-tag"), state.demo);
   show($("new-tester-form"), false);
   show($("pick-prompt"), !user);
   show($("app-body"), Boolean(user));
@@ -185,6 +206,12 @@ function selectUser(user) {
   if (user) renderAll();
 }
 
+function createDemoStore() {
+  const store = createStore(memoryStorage());
+  for (const row of sampleScores()) store.addScore(row);
+  return store;
+}
+
 // ------------------------------------------------------------- test fields
 
 function relatedStretches(test) {
@@ -192,7 +219,7 @@ function relatedStretches(test) {
   return state.stretches.filter((s) => s.primaryMuscles?.some((m) => muscles.includes(m)));
 }
 
-const STRETCH_IMAGE_DIR = "assets/stretches/";
+const STRETCH_IMAGE_DIR = ROOT + "assets/stretches/";
 
 /**
  * A test diagram (or photo). It links to the full-size file so it can be
@@ -277,7 +304,7 @@ function buildTestFields() {
   const container = $("test-fields");
   for (const test of state.tests) {
     const media = test.media ?? {};
-    const folder = media.folder ?? "";
+    const folder = ROOT + (media.folder ?? "");
     const stretches = relatedStretches(test);
     const block = el("div", { class: "test-block", id: `test-${test.id}` });
     block.append(
@@ -363,9 +390,11 @@ function onSaveScores(event) {
   messages.replaceChildren(...errors.map((m) => alertBox("error", m)));
   if (saved.length) {
     if (!errors.length) $("score-notes").value = "";
-    state.pendingUser = null;
-    messages.prepend(alertBox("ok", `Saved: ${saved.join(", ")}`));
-    renderUserSelect(state.user);
+    if (!state.demo) state.pendingUser = null;
+    messages.prepend(alertBox("ok", state.demo
+      ? `Saved to the demo only (until you refresh): ${saved.join(", ")}`
+      : `Saved: ${saved.join(", ")}`));
+    renderUserSelect(state.demo ? DEMO_OPTION : state.user);
     renderAll();
     // Ask once per tester per week, so answers aren't double-counted.
     if (!state.store.answeredThisWeek(state.user, weekStart(todayISO()))) showFeedback();
@@ -587,14 +616,16 @@ function renderEntries(scores) {
 }
 
 function exportCSV(user, messageTarget) {
-  const scores = state.store.loadScores(user ?? undefined);
-  const feedback = state.store.loadFeedback(user ?? undefined);
+  // "Export all" is always the real data on this device, even in the demo.
+  const store = user == null ? state.realStore : state.store;
+  const scores = store.loadScores(user ?? undefined);
+  const feedback = store.loadFeedback(user ?? undefined);
   messageTarget.replaceChildren();
   if (!scores.length && !feedback.length) {
     messageTarget.replaceChildren(alertBox("info", "Nothing to export yet."));
     return;
   }
-  const who = user ? safeFilePart(user) : "all";
+  const who = user ? safeFilePart(state.demo ? "demo_sample" : user) : "all";
   download(`mobility_${who}_${todayISO()}.csv`, toCSV(exportRows(scores, feedback), EXPORT_COLUMNS));
 }
 
@@ -618,8 +649,8 @@ function wireEvents() {
   $("new-tester-form").addEventListener("submit", (event) => {
     event.preventDefault();
     try {
-      const name = matchExistingName($("new-tester-name").value, state.store.listUsers());
-      if (!state.store.listUsers().includes(name)) state.pendingUser = name;
+      const name = matchExistingName($("new-tester-name").value, state.realStore.listUsers());
+      if (!state.realStore.listUsers().includes(name)) state.pendingUser = name;
       renderUserSelect(name);
       selectUser(name);
     } catch (err) {

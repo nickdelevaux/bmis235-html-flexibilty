@@ -1,5 +1,24 @@
 # Changes
 
+## Step 8: presentation slides and a Demo profile
+
+- **The app moved to `/app/`** (`app/index.html`).
+  - `css/`, `js/`, `data/` and `assets/` stay at the root and are shared.
+  - The app finds its data and images relative to `js/app.js`, so it works at `/app/` and `/app`.
+  - A "← Presentation" link at the top goes back to the slides.
+- **Landing slide (`index.html`):**
+  - your name at the top
+  - the three-line problem statement on the left
+  - two cards on the right: **The solution** opens the app; **Takeaways** opens the second slide
+- **Takeaways slide (`takeaways.html`):** three sections with placeholder text to fill in ("What this made me think", "My biggest lesson", "The hardest part and how I got through it"), plus a back link.
+- **Slide style:** both slides are 16:9 and use the app's colours, font and corner radius. Text scales with the screen: the body text is about 24 px at 1440 px wide and 32 px at 1920 px. On phones, the slides reflow into one column.
+- **Navigation:** arrow keys and Page Up/Down move between slides, so a presentation clicker works.
+- **Demo profile:** "🧪 Demo (sample data)" in the tester list has 6 weeks of sample scores, ending last week, to show how the progress chart works.
+  - It's labelled "Sample data, not real results" in a banner, next to the Progress heading, and in each entry's notes.
+  - It runs on an in-memory store, so it never touches localStorage or "Export all", and refreshing resets it.
+  - The knee-to-wall right side improves by only 1.2 cm, so the demo also shows the "within measurement error" note.
+- **`404.html`** now links to both the app and the presentation.
+
 ## Step 7: diagrams instead of photos
 
 - **Diagrams:** the 9 test images (start, final and mistake for each test) are now simple SVG diagrams rather than photos that were still to come.
