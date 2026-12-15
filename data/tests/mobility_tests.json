@@ -11,6 +11,12 @@
       "related_muscles": [
         "calves"
       ],
+      "quick_steps": [
+        "Barefoot, big toe 10 cm from the wall.",
+        "Lunge until your knee touches the wall, heel down.",
+        "Move the foot back until the knee only just touches. Measure toe to wall."
+      ],
+      "score_hint": "Average of 3 tries per foot, after 3 practice tries.",
       "instructions": [
         "Barefoot. Lay a tape measure on the floor at right angles to the wall, 0 at the wall. Stand facing the wall with two fingers of each hand on it for balance.",
         "Put the big toe of the tested foot at 10 cm, heel down. Lunge so your knee touches the wall, keeping it in line with your second toe.",
@@ -18,7 +24,31 @@
         "Fine-tune in smaller steps to find the farthest spot where the knee just touches with the heel still down. Score = big toe to wall, to 0.1 cm.",
         "Do 3 practice tries, then 3 tests, and record the average. Repeat on the other foot."
       ],
-      "common_mistakes": "Heel lifting off the floor as the knee reaches the wall. You're testing alone, so film your heel from the side or have a partner watch it.",
+      "common_mistakes": "Heel lifting off the floor. Film your heel from the side or have a partner watch it.",
+      "media": {
+        "folder": "assets/tests/knee-to-wall/",
+        "photos": [
+          {
+            "file": "start.jpg",
+            "label": "Start",
+            "alt": "Start position: standing barefoot facing a wall, big toe 10 cm from the wall, two fingers of each hand on the wall."
+          },
+          {
+            "file": "final.jpg",
+            "label": "Final position",
+            "alt": "Final position: knee just touching the wall, in line with the second toe, heel flat on the floor."
+          }
+        ],
+        "mistake": {
+          "file": "mistake-heel-lift.jpg",
+          "label": "Mistake: heel lifts",
+          "alt": "Common mistake: the heel lifts off the floor as the knee reaches the wall."
+        },
+        "video": {
+          "file": "demo.mp4",
+          "label": "Demo video"
+        }
+      },
       "source_note": "In the source study, changes under 1.5 cm could be measurement error. That figure comes from healthy adults aged 20–34 measured by a trained rater, so measuring yourself may be less precise.",
       "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3362988/",
       "source_checked": true
@@ -33,6 +63,12 @@
       "related_muscles": [
         "hamstrings"
       ],
+      "quick_steps": [
+        "Shoes off. One leg straight, sole against a box. Bend the other knee.",
+        "Slowly reach along the ruler, keeping the straight knee straight.",
+        "Read your fingertips: + past your foot, − short of it."
+      ],
+      "score_hint": "Average of 3 reaches per leg, after a 5-minute warm-up.",
       "instructions": [
         "Warm up with about 5 minutes of gentle hamstring and lower-back stretches.",
         "Shoes off. Sit with the tested leg straight, sole flat against a box. Bend the other knee, foot flat on the floor.",
@@ -41,6 +77,30 @@
         "Read your fingertips to the nearest 0.5 cm (+ past your foot, − short of it). Do 3 reaches and record the average, each leg."
       ],
       "common_mistakes": "Bending the knee of the straight leg, or lunging forward instead of reaching slowly.",
+      "media": {
+        "folder": "assets/tests/sit-and-reach/",
+        "photos": [
+          {
+            "file": "start.jpg",
+            "label": "Start",
+            "alt": "Start position: sitting with one leg straight and its sole flat against a box, the other knee bent with the foot flat on the floor."
+          },
+          {
+            "file": "final.jpg",
+            "label": "Final position",
+            "alt": "Final position: hands stacked, reaching forward along a ruler on the box with the straight knee kept straight."
+          }
+        ],
+        "mistake": {
+          "file": "mistake-knee-bend.jpg",
+          "label": "Mistake: knee bends",
+          "alt": "Common mistake: the knee of the straight leg bends while reaching forward."
+        },
+        "video": {
+          "file": "demo.mp4",
+          "label": "Demo video"
+        }
+      },
       "source_note": "Measures hamstring flexibility, not lower back. In the source study it was slightly (not significantly) less valid than the standard two-leg sit-and-reach, and its validity was only weak to moderate, weakest in men. Use it to track your own change over time, not to diagnose tight hamstrings.",
       "source_url": "https://www.jssm.org/jssm-08-116.xml-Fulltext",
       "source_checked": true
@@ -55,6 +115,12 @@
       "related_muscles": [
         "shoulders"
       ],
+      "quick_steps": [
+        "One hand over your shoulder, palm on your back. Other hand up from below.",
+        "Reach to bring your middle fingers together. Don't force it.",
+        "A helper measures: + overlap, − gap."
+      ],
+      "score_hint": "Better of 2 tries per side, after 2 practice tries.",
       "instructions": [
         "Warm up gently, then practise the movement twice.",
         "Standing, reach one hand over that shoulder and down the middle of your back, palm on your back, fingers pointing down.",
@@ -63,6 +129,30 @@
         "Test twice and record the better score. Repeat with the arms swapped; the side is the arm over the shoulder."
       ],
       "common_mistakes": "Forcing the reach past a comfortable stretch. Stop if you feel pain.",
+      "media": {
+        "folder": "assets/tests/back-scratch/",
+        "photos": [
+          {
+            "file": "start.jpg",
+            "label": "Start",
+            "alt": "Start position: standing, one hand reaching over the shoulder down the back, the other hand behind the lower back reaching up."
+          },
+          {
+            "file": "final.jpg",
+            "label": "Final position",
+            "alt": "Final position: middle fingers reaching toward each other behind the back while a helper measures the gap or overlap."
+          }
+        ],
+        "mistake": {
+          "file": "mistake-forcing.jpg",
+          "label": "Mistake: forcing it",
+          "alt": "Common mistake: straining to force the hands together past a comfortable stretch."
+        },
+        "video": {
+          "file": "demo.mp4",
+          "label": "Demo video"
+        }
+      },
       "source_note": "From the Senior Fitness Test, which was designed for adults aged 60 and over. The protocol records one best score; recording left and right separately is our variation. Its published norms are for ages 60–94, so use your scores to track your own progress, not to compare against norms.",
       "source_url": "https://www.topendsports.com/testing/tests/back-scratch.htm",
       "source_checked": true

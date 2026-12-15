@@ -192,29 +192,116 @@ function relatedStretches(test) {
   return state.stretches.filter((s) => s.primaryMuscles?.some((m) => muscles.includes(m)));
 }
 
+const STRETCH_IMAGE_DIR = "assets/stretches/";
+
+/**
+ * A photo with a "Photo coming soon" placeholder until the file loads.
+ * Listeners go on before src is set, so a cached image can't load unseen.
+ * (On a host that answers missing files with an HTML page, the image fails
+ * to decode and the placeholder stays, which is what we want.)
+ */
+function photoSlot(folder, slot, extraClass = "") {
+  const img = el("img", { alt: slot.alt, loading: "lazy", decoding: "async" });
+  const figure = el("figure", { class: `media-slot is-missing ${extraClass}`.trim() },
+    el("div", { class: "media-frame" },
+      img,
+      el("div", { class: "placeholder", text: "📷 Photo coming soon" })),
+    el("figcaption", { text: slot.label }));
+  img.addEventListener("load", () => figure.classList.remove("is-missing"));
+  img.addEventListener("error", () => img.setAttribute("aria-hidden", "true"));
+  img.src = folder + slot.file;
+  return figure;
+}
+
+/**
+ * An optional demo video. Hidden unless the file exists. The file is only
+ * requested once the test is near the screen, so phones don't download every
+ * video on page load.
+ */
+function videoSlot(folder, slot, block) {
+  const video = el("video", { preload: "none" });
+  for (const attr of ["muted", "loop", "playsinline", "controls"]) video.setAttribute(attr, "");
+  video.muted = true; // the attribute alone isn't always applied to the property
+  video.setAttribute("aria-label", `${slot.label} for this test`);
+  const figure = el("figure", { class: "video-slot", hidden: true }, video, el("figcaption", { text: slot.label }));
+  video.addEventListener("loadedmetadata", () => { figure.hidden = false; });
+  const load = () => {
+    video.preload = "metadata";
+    video.src = folder + slot.file;
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: "300px" });
+    observer.observe(block);
+  } else {
+    load();
+  }
+  return figure;
+}
+
+function stretchList(stretches) {
+  return el("details", { class: "stretches" },
+    el("summary", { text: `Stretches for this area (${stretches.length})` }),
+    el("ul", { class: "stretch-list" }, stretches.map((s) => {
+      const [start, end] = s.images ?? [];
+      const image = (path, which) => el("img", {
+        src: STRETCH_IMAGE_DIR + path, alt: `${s.name}: ${which} position`,
+        loading: "lazy", decoding: "async", width: 850, height: 567,
+      });
+      return el("li", { class: "stretch" },
+        el("div", { class: "stretch-name" }, s.name, el("span", { class: "hint", text: ` · ${s.level}` })),
+        el("div", { class: "stretch-images" },
+          start ? image(start, "start") : null,
+          end ? image(end, "end") : null),
+        s.instructions?.length
+          ? el("details", { class: "stretch-steps" },
+              el("summary", { text: "How to do it" }),
+              el("ol", {}, s.instructions.map((step) => el("li", { text: step }))))
+          : null);
+    })));
+}
+
+function moreDetails(test) {
+  return el("details", { class: "more-details" },
+    el("summary", { text: "More details" }),
+    el("h4", { text: "Full protocol" }),
+    el("ol", {}, test.instructions.map((step) => el("li", { text: step }))),
+    test.source_note ? alertBox("info", test.source_note, "ℹ️") : null,
+    test.mdc != null
+      ? el("p", { text: `Measurement error: a change under ${test.mdc} ${test.units} may not be real, so the progress chart greys it out.` })
+      : null,
+    test.source_url && test.source_url !== "TODO"
+      ? el("p", { class: "source-link" }, "Source: ",
+          el("a", { href: test.source_url, target: "_blank", rel: "noopener", text: new URL(test.source_url).hostname }))
+      : null);
+}
+
 function buildTestFields() {
   const container = $("test-fields");
   for (const test of state.tests) {
+    const media = test.media ?? {};
+    const folder = media.folder ?? "";
     const stretches = relatedStretches(test);
-    const block = el("div", { class: "test-block" },
+    const block = el("div", { class: "test-block", id: `test-${test.id}` });
+    block.append(
       el("h3", { text: test.name }),
-      el("ol", {}, test.instructions.map((step) => el("li", { text: step }))),
-      test.common_mistakes
-        ? el("p", { class: "mistakes" }, el("strong", { text: "Common mistakes: " }), test.common_mistakes)
-        : null,
-      test.source_note ? alertBox("info", test.source_note, "ℹ️") : null,
-      test.source_url && test.source_url !== "TODO"
-        ? el("p", { class: "source-link" }, el("a", { href: test.source_url, target: "_blank", rel: "noopener", text: "Source" }))
-        : null,
-      stretches.length
-        ? el("details", { class: "stretches" },
-            el("summary", { text: `Stretches for this area (${stretches.length})` }),
-            el("ul", {}, stretches.map((s) =>
-              el("li", {}, el("details", {},
-                el("summary", { text: `${s.name} (${s.level})` }),
-                el("ol", {}, (s.instructions ?? []).map((step) => el("li", { text: step }))),
-              )))))
-        : null,
+      // Grid areas put the video under the photos on wide screens and after
+      // the steps on phones, so the instructions come first.
+      el("div", { class: "test-layout" },
+        el("div", { class: "gallery" }, (media.photos ?? []).map((slot) => photoSlot(folder, slot))),
+        media.video ? videoSlot(folder, media.video, block) : null,
+        el("div", { class: "test-steps" },
+          el("ol", { class: "quick-steps" }, (test.quick_steps ?? test.instructions).map((step) => el("li", { text: step }))),
+          test.common_mistakes
+            ? el("div", { class: "mistake" },
+                el("p", {}, el("strong", { text: "⚠️ Common mistake: " }), test.common_mistakes),
+                media.mistake ? photoSlot(folder, media.mistake, "mistake-photo") : null)
+            : null)),
+      test.score_hint ? el("p", { class: "score-hint", text: test.score_hint }) : null,
       el("div", { class: "sides" },
         ["left", "right"].map((side) => {
           const id = `${test.id}-${side}`;
@@ -223,6 +310,8 @@ function buildTestFields() {
             el("input", { id, type: "number", inputMode: "decimal", step: String(test.input_step ?? 0.5),
                           min: "-100", max: "100" }));
         })),
+      moreDetails(test),
+      stretches.length ? stretchList(stretches) : null,
     );
     container.append(block);
   }
