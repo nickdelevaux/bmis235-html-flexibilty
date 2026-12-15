@@ -79,15 +79,17 @@ test("home page: problem, solution, did it work, footer, in that order", () => {
   const button = html.match(/<a class="btn btn-primary btn-large" href="([^"]+)">Open the app/);
   assert.equal(resolve("index.html", button[1]), "app/index.html");
   assert.match(html, /<img src="assets\/tests\/knee-to-wall\/final\.svg"[^>]*alt="[^"]{20,}"/);
-  // Did it work?: exact headings, each followed by a placeholder only.
+  // Did it work?: exact headings, each followed by its written answer.
   const results = html.slice(order[2]);
-  const headings = [...results.matchAll(/<h3>([^<]+)<\/h3>\s*<p class="fill-in">/g)].map((m) => m[1]);
+  const headings = [...results.matchAll(/<h3>([^<]+)<\/h3>\s*<p>/g)].map((m) => m[1]);
   assert.deepEqual(headings, [
     "How it was used, and by whom:",
     "Did it fix the problem? How do you know:",
     "What you changed after testing:",
   ]);
-  assert.equal((results.match(/<p class="fill-in"><strong>✏️ Placeholder:<\/strong> to be filled in by Nick\.<\/p>/g) ?? []).length, 3);
+  assert.doesNotMatch(results, /Placeholder|class="fill-in"/);
+  // The third section's changes are a list.
+  assert.equal((results.match(/<li>/g) ?? []).length, 4);
   // Footer: name, Presentation and the GitHub repo.
   const footer = html.slice(html.indexOf("<footer"));
   assert.match(footer, /Nick Delevaux/);
