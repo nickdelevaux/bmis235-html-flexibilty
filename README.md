@@ -4,22 +4,26 @@
 
 A weekly check-in app. Do three quick mobility tests, log left and right scores, and watch your progress and testing streak over time. See [docs/claim.md](docs/claim.md).
 
-The site has two parts:
+The site has three parts:
 
-- **A 2-slide presentation** at the root: `index.html`, the landing slide, and `takeaways.html`.
+- **Home page** at `/` (`index.html`): one scrolling page with three sections, The problem, The solution and Did it work?
 - **The app** at `/app/` (`app/index.html`).
+- **A 2-slide presentation** at `/present/`: `present/index.html` (the landing slide) and `present/takeaways.html`.
 
 Both are plain HTML, CSS and JavaScript with no build step, so the site can be hosted on any static host, such as Cloudflare Pages. The earlier Python/Streamlit version is in [legacy/](legacy/).
 
 ## Presenting
 
-1. Open the site and go full-screen (F11, or Ctrl+Cmd+F on a Mac). Each slide is a 16:9 box that fills a laptop screen.
+1. Open `/present/` and go full-screen (F11, or Ctrl+Cmd+F on a Mac). Each slide is a 16:9 box that fills a laptop screen.
 2. **Landing slide:** your name, the three-line problem statement, and two cards. **The solution** opens the app; **Takeaways** opens the second slide.
 3. **Moving between slides:** the arrow keys and a presentation clicker (Page Up/Down) work too.
 4. **Showing the progress chart:** in the app, pick **🧪 Demo (sample data)** from the tester list. It has 6 weeks of sample scores and is labelled on screen as "Sample data, not real results".
    - Demo data lives in memory only. It never mixes with real testers' data or "Export all", and refreshing the page resets it.
    - Logging a score in the demo adds week 7 to the chart, which is a good live step in the talk.
-5. **Editing the text:** the problem statement is in `index.html`. The takeaways are placeholders in `takeaways.html`; replace each `[Placeholder: …]` and remove its `class="placeholder-text"`.
+5. **Editing the text:**
+   - **Problem statement:** it's in both `present/index.html` and the home page, `index.html`. Edit both: `npm test` fails if they differ.
+   - **Takeaways:** they're placeholders in `present/takeaways.html`. Replace each `[Placeholder: …]` and remove its `class="placeholder-text"`.
+   - **"Did it work?":** its three placeholders are in `index.html`. Replace each one and remove its `class="fill-in"`.
 
 ## Run it locally
 
@@ -29,7 +33,7 @@ The app loads its data with `fetch()`, so open it through a web server, not by d
 python3 -m http.server 8000
 ```
 
-Then go to http://localhost:8000 for the slides, or http://localhost:8000/app/ for the app. Any static server works (for example `npx serve`).
+Then go to http://localhost:8000 for the home page, http://localhost:8000/app/ for the app, or http://localhost:8000/present/ for the slides. Any static server works (for example `npx serve`).
 
 ## Deploy to Cloudflare Pages
 
@@ -82,11 +86,14 @@ See [docs/user-testing.md](docs/user-testing.md) for the session template.
 ## Project layout
 
 ```
-index.html          landing slide (presentation)
-takeaways.html      second slide
+index.html          home page: the problem, the solution, did it work?
 app/index.html      the app
+present/
+  index.html        landing slide
+  takeaways.html    second slide
 css/
   styles.css        app styles (shared colours and font)
+  home.css          home page layout
   slides.css        slide layout (16:9)
 js/                 shared by the app; paths resolve from js/, not the page
   app.js            page and event handling

@@ -1,5 +1,18 @@
 # Changes
 
+## Step 9: home page for grading
+
+- **The slides moved to `/present/`** (`present/index.html` and `present/takeaways.html`).
+  - All links were updated.
+  - The arrow keys and Page Up/Down still move between slides.
+  - The takeaways "← Back" link goes to `/present/`.
+- **The root `index.html` is now a single scrolling page,** in this order:
+  1. **The problem:** the three lines from the landing slide, word for word. `npm test` checks that they match.
+  2. **The solution:** a short description of the Mobility Tracker, a large "Open the app" button, and the knee-to-wall diagram as a preview.
+  3. **Did it work?:** three subsections with marked placeholders to fill in: "How it was used, and by whom:", "Did it fix the problem? How do you know:" and "What you changed after testing:".
+  4. **Footer:** the name, plus links to the Presentation and the GitHub repo.
+- **App and 404 links:** the app's top link is now "← Home", with a separate "Presentation" link. `404.html` links to all three parts of the site.
+
 ## Step 8: presentation slides and a Demo profile
 
 - **The app moved to `/app/`** (`app/index.html`).
