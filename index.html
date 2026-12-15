@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nick Delevaux: Inconsistent mobility habits</title>
-  <meta name="description" content="A 2-minute talk on inconsistent mobility habits in recreational athletes, and the Mobility Tracker app.">
+  <title>Mobility Tracker · Nick Delevaux</title>
+  <meta name="description" content="Inconsistent mobility habits in recreational athletes: the problem, the Mobility Tracker app, and whether it worked.">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/slides.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body class="slides">
-  <main class="slide" aria-labelledby="presenter">
-    <header class="slide-top">
-      <h1 class="presenter" id="presenter">Nick Delevaux</h1>
-      <p class="kicker">Mobility Tracker</p>
-    </header>
+<body>
+  <main class="container home">
+    <h1 class="visually-hidden">Mobility Tracker by Nick Delevaux</h1>
 
-    <div class="landing-body">
-      <!-- The three-line problem statement. Edit the text in each <p class="line">. -->
-      <ol class="problem" aria-label="Problem statement">
+    <!-- THE PROBLEM: the same three lines as the landing slide
+         (present/index.html), word for word. A test checks they match, so
+         edit both together. -->
+    <section class="home-section" id="problem" aria-labelledby="problem-heading">
+      <h2 class="section-kicker" id="problem-heading">The problem</h2>
+      <ol class="problem-lines">
         <li>
           <span class="label">The problem</span>
           <p class="line">The problem I'm solving for is inconsistent mobility habits in recreational athletes.</p>
@@ -31,33 +31,49 @@
           <p class="line">A once-a-week check-in: three quick tests with diagrams, a streak, and a chart that shows real progress.</p>
         </li>
       </ol>
+    </section>
 
-      <nav class="cards" aria-label="Next">
-        <a class="slide-card primary" href="app/">
-          <span class="icon" aria-hidden="true">📈</span>
-          <div><h2>The solution</h2><p>Open the Mobility Tracker app</p></div>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
-        <a class="slide-card" href="takeaways.html">
-          <span class="icon" aria-hidden="true">💡</span>
-          <div><h2>Takeaways</h2><p>What I learned building it</p></div>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
+    <!-- THE SOLUTION -->
+    <section class="home-section" id="solution" aria-labelledby="solution-heading">
+      <h2 class="section-kicker" id="solution-heading">The solution</h2>
+      <div class="solution">
+        <div>
+          <p><strong>Mobility Tracker</strong> is a free web app for a once-a-week mobility check-in. You do three quick tests (knee-to-wall, sit-and-reach and back scratch), each with step-by-step diagrams, and log a left and right score.</p>
+          <p>The app shows your weekly streak and a progress chart for each test. There's no account: scores stay in your own browser.</p>
+          <a class="btn btn-primary btn-large" href="app/">Open the app →</a>
+        </div>
+        <figure class="preview">
+          <a href="app/" aria-label="Open the app">
+            <img src="assets/tests/knee-to-wall/final.svg" width="400" height="300" loading="lazy" decoding="async"
+                 alt="Preview from the app: diagram of the knee-to-wall test, side view, with the knee just touching the wall and the heel down.">
+          </a>
+          <figcaption>Preview: the knee-to-wall diagram from the app</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DID IT WORK? Replace each placeholder with your own text, and remove
+         class="fill-in" so it shows as normal text. -->
+    <section class="home-section" id="did-it-work" aria-labelledby="results-heading">
+      <h2 class="section-kicker" id="results-heading">Did it work?</h2>
+
+      <h3>How it was used, and by whom:</h3>
+      <p class="fill-in"><strong>✏️ Placeholder:</strong> to be filled in by Nick.</p>
+
+      <h3>Did it fix the problem? How do you know:</h3>
+      <p class="fill-in"><strong>✏️ Placeholder:</strong> to be filled in by Nick.</p>
+
+      <h3>What you changed after testing:</h3>
+      <p class="fill-in"><strong>✏️ Placeholder:</strong> to be filled in by Nick.</p>
+    </section>
+
+    <footer class="home-footer">
+      <p>&copy; 2026 Nick Delevaux</p>
+      <nav aria-label="More">
+        <a href="present/">Presentation</a>
+        <a href="https://github.com/nickdelevaux/bmis235-html-flexibilty" rel="noopener">GitHub repo</a>
       </nav>
-    </div>
-
-    <footer class="slide-foot">
-      <span></span>
-      <span class="keys">Press <kbd>→</kbd> for takeaways</span>
     </footer>
   </main>
-
-  <script>
-    // Arrow keys and presentation clickers (Page Down) move to the next slide.
-    document.addEventListener("keydown", (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown") location.href = "takeaways.html";
-    });
-  </script>
 </body>
 </html>

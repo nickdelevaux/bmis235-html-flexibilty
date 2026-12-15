@@ -23,30 +23,76 @@ function localLinks(page) {
     });
 }
 
-test("every local link and asset on the slides, the app and 404 page exists", () => {
-  for (const page of ["index.html", "takeaways.html", "app/index.html", "404.html"]) {
+/** Where a link on a page points, as a repo path ("present/index.html"). */
+function resolve(page, href) {
+  let path = decodeURIComponent(new URL(href, new URL(page, "https://site.example/")).pathname).slice(1);
+  if (path === "" || path.endsWith("/")) path += "index.html";
+  return path;
+}
+
+const PAGES = ["index.html", "present/index.html", "present/takeaways.html", "app/index.html", "404.html"];
+
+test("every local link and asset on every page exists", () => {
+  for (const page of PAGES) {
     const links = localLinks(page);
     assert.ok(links.length > 0, page);
     for (const path of links) assert.ok(existsSync(new URL(path, ROOT)), `${page} links to missing ${path}`);
   }
+  // The slides moved to present/: nothing is left at the old paths.
+  assert.ok(!existsSync(new URL("takeaways.html", ROOT)));
 });
 
-test("landing slide: name, 3-line problem statement, solution and takeaways cards", () => {
-  const html = read("index.html");
+const problemLines = (html) => [...html.matchAll(/<span class="label">([^<]+)<\/span>\s*<p class="line">([^<]+)<\/p>/g)].map((m) => [m[1], m[2]]);
+
+test("landing slide at present/: name, 3-line problem statement, solution and takeaways cards", () => {
+  const html = read("present/index.html");
   assert.match(html, /<h1 class="presenter"[^>]*>Nick Delevaux<\/h1>/);
-  const lines = [...html.matchAll(/<p class="line">([^<]+)<\/p>/g)].map((m) => m[1]);
+  const lines = problemLines(html);
   assert.equal(lines.length, 3);
-  assert.equal(lines[0], "The problem I'm solving for is inconsistent mobility habits in recreational athletes.");
-  assert.match(html, /<a class="slide-card primary" href="app\/">[\s\S]*?The solution/);
-  assert.match(html, /<a class="slide-card" href="takeaways.html">[\s\S]*?Takeaways/);
+  assert.equal(lines[0][1], "The problem I'm solving for is inconsistent mobility habits in recreational athletes.");
+  const solution = html.match(/<a class="slide-card primary" href="([^"]+)">[\s\S]*?The solution/);
+  assert.equal(resolve("present/index.html", solution[1]), "app/index.html");
+  const takeaways = html.match(/<a class="slide-card" href="([^"]+)">[\s\S]*?Takeaways/);
+  assert.equal(resolve("present/index.html", takeaways[1]), "present/takeaways.html");
+  assert.match(html, /location\.href = "takeaways\.html"/);
 });
 
-test("takeaways slide: 3 sections with placeholder text and a back link", () => {
-  const html = read("takeaways.html");
+test("takeaways slide: 3 sections with placeholder text and a back link to present/", () => {
+  const html = read("present/takeaways.html");
   const headings = [...html.matchAll(/<h2 id="t\d">([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(headings, ["What this made me think", "My biggest lesson", "The hardest part and how I got through it"]);
   assert.equal((html.match(/<p class="placeholder-text">/g) ?? []).length, 3);
-  assert.match(html, /<a class="back" href="\.\/">/);
+  const back = html.match(/<a class="back" href="([^"]+)">/)[1];
+  assert.equal(resolve("present/takeaways.html", back), "present/index.html");
+  const key = html.match(/location\.href = "([^"]+)"/)[1];
+  assert.equal(resolve("present/takeaways.html", key), "present/index.html");
+});
+
+test("home page: problem, solution, did it work, footer, in that order", () => {
+  const html = read("index.html");
+  const order = ["The problem", "The solution", "Did it work?"].map((h) => html.indexOf(`>${h}</h2>`));
+  assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], String(order));
+  assert.ok(html.indexOf("<footer") > order[2]);
+  // Word for word the same three lines (and labels) as the landing slide.
+  assert.deepEqual(problemLines(html), problemLines(read("present/index.html")));
+  // Solution: a button to the app and a preview image.
+  const button = html.match(/<a class="btn btn-primary btn-large" href="([^"]+)">Open the app/);
+  assert.equal(resolve("index.html", button[1]), "app/index.html");
+  assert.match(html, /<img src="assets\/tests\/knee-to-wall\/final\.svg"[^>]*alt="[^"]{20,}"/);
+  // Did it work?: exact headings, each followed by a placeholder only.
+  const results = html.slice(order[2]);
+  const headings = [...results.matchAll(/<h3>([^<]+)<\/h3>\s*<p class="fill-in">/g)].map((m) => m[1]);
+  assert.deepEqual(headings, [
+    "How it was used, and by whom:",
+    "Did it fix the problem? How do you know:",
+    "What you changed after testing:",
+  ]);
+  assert.equal((results.match(/<p class="fill-in"><strong>✏️ Placeholder:<\/strong> to be filled in by Nick\.<\/p>/g) ?? []).length, 3);
+  // Footer: name, Presentation and the GitHub repo.
+  const footer = html.slice(html.indexOf("<footer"));
+  assert.match(footer, /Nick Delevaux/);
+  assert.equal(resolve("index.html", footer.match(/<a href="([^"]+)">Presentation<\/a>/)[1]), "present/index.html");
+  assert.match(footer, /<a href="https:\/\/github\.com\/nickdelevaux\/bmis235-html-flexibilty"[^>]*>GitHub repo<\/a>/);
 });
 
 test("the app page uses paths that work from /app/", () => {
