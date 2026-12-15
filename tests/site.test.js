@@ -57,11 +57,13 @@ test("landing slide at present/: name, 3-line problem statement, solution and ta
   assert.match(html, /location\.href = "takeaways\.html"/);
 });
 
-test("takeaways slide: 3 sections with placeholder text and a back link to present/", () => {
+test("takeaways slide: 3 filled-in sections and a back link to present/", () => {
   const html = read("present/takeaways.html");
   const headings = [...html.matchAll(/<h2 id="t\d">([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(headings, ["What this made me think", "My biggest lesson", "The hardest part and how I got through it"]);
-  assert.equal((html.match(/<p class="placeholder-text">/g) ?? []).length, 3);
+  // Filled in: each heading is followed by a plain paragraph, no placeholders.
+  assert.equal((html.match(/<\/h2>\s*<p>[^<\[]{80,}<\/p>/g) ?? []).length, 3);
+  assert.doesNotMatch(html, /<p class="placeholder-text">|\[Placeholder/);
   const back = html.match(/<a class="back" href="([^"]+)">/)[1];
   assert.equal(resolve("present/takeaways.html", back), "present/index.html");
   const key = html.match(/location\.href = "([^"]+)"/)[1];
