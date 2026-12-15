@@ -4,17 +4,32 @@
 
 A weekly check-in app. Do three quick mobility tests, log left and right scores, and watch your progress and testing streak over time. See [docs/claim.md](docs/claim.md).
 
-The app is plain HTML, CSS and JavaScript with no build step, so it can be hosted on any static host, such as Cloudflare Pages. The earlier Python/Streamlit version is in [legacy/](legacy/).
+The site has two parts:
+
+- **A 2-slide presentation** at the root: `index.html`, the landing slide, and `takeaways.html`.
+- **The app** at `/app/` (`app/index.html`).
+
+Both are plain HTML, CSS and JavaScript with no build step, so the site can be hosted on any static host, such as Cloudflare Pages. The earlier Python/Streamlit version is in [legacy/](legacy/).
+
+## Presenting
+
+1. Open the site and go full-screen (F11, or Ctrl+Cmd+F on a Mac). Each slide is a 16:9 box that fills a laptop screen.
+2. **Landing slide:** your name, the three-line problem statement, and two cards. **The solution** opens the app; **Takeaways** opens the second slide.
+3. **Moving between slides:** the arrow keys and a presentation clicker (Page Up/Down) work too.
+4. **Showing the progress chart:** in the app, pick **🧪 Demo (sample data)** from the tester list. It has 6 weeks of sample scores and is labelled on screen as "Sample data, not real results".
+   - Demo data lives in memory only. It never mixes with real testers' data or "Export all", and refreshing the page resets it.
+   - Logging a score in the demo adds week 7 to the chart, which is a good live step in the talk.
+5. **Editing the text:** the problem statement is in `index.html`. The takeaways are placeholders in `takeaways.html`; replace each `[Placeholder: …]` and remove its `class="placeholder-text"`.
 
 ## Run it locally
 
-The app loads its data with `fetch()`, so open it through a web server, not by double-clicking `index.html`. From the project root:
+The app loads its data with `fetch()`, so open it through a web server, not by double-clicking the HTML file. From the project root:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then go to http://localhost:8000. Any static server works (for example `npx serve`).
+Then go to http://localhost:8000 for the slides, or http://localhost:8000/app/ for the app. Any static server works (for example `npx serve`).
 
 ## Deploy to Cloudflare Pages
 
@@ -67,10 +82,15 @@ See [docs/user-testing.md](docs/user-testing.md) for the session template.
 ## Project layout
 
 ```
-index.html          the app
-css/styles.css
-js/
+index.html          landing slide (presentation)
+takeaways.html      second slide
+app/index.html      the app
+css/
+  styles.css        app styles (shared colours and font)
+  slides.css        slide layout (16:9)
+js/                 shared by the app; paths resolve from js/, not the page
   app.js            page and event handling
+  demo.js           sample scores for the Demo profile
   analytics.js      scoring logic: weeks, streaks, validation, CSV (no DOM)
   storage.js        localStorage wrapper
 assets/

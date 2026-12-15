@@ -70,7 +70,7 @@ export function createStore(storage) {
   };
 }
 
-/** A Storage-like object kept in memory, for tests. */
+/** A Storage-like object kept in memory: for tests and the Demo profile. */
 export function memoryStorage() {
   const data = new Map();
   return {

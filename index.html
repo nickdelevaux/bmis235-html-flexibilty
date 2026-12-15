@@ -3,120 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobility Tracker</title>
-  <meta name="description" content="Log weekly mobility tests and track your progress.">
+  <title>Nick Delevaux: Inconsistent mobility habits</title>
+  <meta name="description" content="A 2-minute talk on inconsistent mobility habits in recreational athletes, and the Mobility Tracker app.">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- Chart.js, pinned to one version. The integrity hash makes the browser
-       refuse the file if the CDN ever serves something different. -->
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"
-          integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE"
-          crossorigin="anonymous"></script>
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/slides.css">
 </head>
-<body>
-  <main class="container">
-    <header>
-      <h1>Mobility Tracker</h1>
-      <p class="muted">Test once a week. Small, regular check-ins beat occasional big sessions.</p>
+<body class="slides">
+  <main class="slide" aria-labelledby="presenter">
+    <header class="slide-top">
+      <h1 class="presenter" id="presenter">Nick Delevaux</h1>
+      <p class="kicker">Mobility Tracker</p>
     </header>
 
-    <div id="load-error" class="alert alert-error" role="alert" hidden></div>
-    <noscript><div class="alert alert-error">This app needs JavaScript turned on.</div></noscript>
+    <div class="landing-body">
+      <!-- The three-line problem statement. Edit the text in each <p class="line">. -->
+      <ol class="problem" aria-label="Problem statement">
+        <li>
+          <span class="label">The problem</span>
+          <p class="line">The problem I'm solving for is inconsistent mobility habits in recreational athletes.</p>
+        </li>
+        <li>
+          <span class="label">Who it affects and why</span>
+          <p class="line">People who train for fun, without a coach: mobility work is easy to skip, it's unclear what to do, and progress is hard to see.</p>
+        </li>
+        <li>
+          <span class="label">What my tool does</span>
+          <p class="line">A once-a-week check-in: three quick tests with diagrams, a streak, and a chart that shows real progress.</p>
+        </li>
+      </ol>
 
-    <!-- Who's testing -->
-    <section id="who" aria-labelledby="who-label" hidden>
-      <label id="who-label" for="user-select">Who's testing?</label>
-      <select id="user-select">
-        <option value="" disabled selected>Pick your name</option>
-      </select>
-      <p class="hint">No password. Anyone using this browser can see the names in this list.</p>
-
-      <form id="new-tester-form" class="card" hidden>
-        <label for="new-tester-name">Your first name</label>
-        <input id="new-tester-name" type="text" maxlength="40" autocomplete="given-name" required>
-        <div id="new-tester-error" class="alert alert-error" role="alert" hidden></div>
-        <button type="submit" class="btn btn-primary">Continue</button>
-      </form>
-
-      <div id="pick-prompt" class="alert alert-info">Pick your name to start, or add yourself if you're new.</div>
-    </section>
-
-    <div id="app-body" hidden>
-      <div id="week-status" class="alert" role="status"></div>
-
-      <!-- Log scores -->
-      <section aria-labelledby="log-heading">
-        <h2 id="log-heading">Log this week's scores</h2>
-        <p class="muted">Enter left and right for each test you did. Leave a test blank to skip it.</p>
-
-        <form id="score-form" class="card" novalidate>
-          <label for="test-date">Date tested</label>
-          <input id="test-date" type="date" required>
-          <p class="hint" id="date-hint"></p>
-
-          <div id="test-fields"></div>
-
-          <label for="score-notes">Notes (optional)</label>
-          <input id="score-notes" type="text" maxlength="300" placeholder="e.g. tested after a run, felt stiff">
-
-          <button type="submit" class="btn btn-primary">Save scores</button>
-        </form>
-
-        <div id="save-messages" aria-live="polite"></div>
-
-        <!-- Feedback question for user testing -->
-        <form id="feedback-form" class="card" hidden>
-          <fieldset>
-            <legend>Optional: What made it hard to do your mobility work this week?</legend>
-            <div id="feedback-options"></div>
-          </fieldset>
-          <div id="feedback-other-wrap" hidden>
-            <label for="feedback-other">What made it hard?</label>
-            <input id="feedback-other" type="text" maxlength="300">
-          </div>
-          <div id="feedback-error" class="alert alert-error" role="alert" hidden></div>
-          <div class="button-row">
-            <button type="submit" class="btn btn-primary">Send</button>
-            <button type="button" id="feedback-skip" class="btn">Skip</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Progress -->
-      <section aria-labelledby="progress-heading">
-        <h2 id="progress-heading">Progress</h2>
-        <div id="progress-empty" class="alert alert-info">No scores yet. Log your first week above to start your chart.</div>
-        <div id="progress-content" hidden>
-          <div class="metrics">
-            <div class="metric"><div class="metric-label">Streak</div><div class="metric-value" id="streak"></div></div>
-            <div class="metric"><div class="metric-label" id="recent-label"></div><div class="metric-value" id="recent"></div></div>
-          </div>
-          <p class="hint" id="streak-note" hidden>Your streak ends if you don't log a test by Sunday.</p>
-
-          <div class="tabs" role="tablist" id="tabs"></div>
-          <div id="tab-panel" role="tabpanel"></div>
-        </div>
-
-        <details id="entries">
-          <summary>My logged entries</summary>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Date</th><th>Test</th><th>Left</th><th>Right</th><th>Notes</th></tr></thead>
-              <tbody id="entries-body"></tbody>
-            </table>
-          </div>
-        </details>
-        <button type="button" id="export-mine" class="btn">Export my data (CSV)</button>
-      </section>
+      <nav class="cards" aria-label="Next">
+        <a class="slide-card primary" href="app/">
+          <span class="icon" aria-hidden="true">📈</span>
+          <div><h2>The solution</h2><p>Open the Mobility Tracker app</p></div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="slide-card" href="takeaways.html">
+          <span class="icon" aria-hidden="true">💡</span>
+          <div><h2>Takeaways</h2><p>What I learned building it</p></div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div>
 
-    <footer>
-      <p class="hint">Your scores are saved only in this browser. Clearing your browsing data deletes them, so export a copy to keep one.</p>
-      <p class="hint"><button type="button" id="export-all" class="link-button">Export all data on this device (CSV)</button></p>
-      <div id="export-message" aria-live="polite"></div>
-      <p class="hint">Stretches from <a href="https://github.com/yuhonas/free-exercise-db" rel="noopener">free-exercise-db</a> (public domain). General fitness information, not medical advice.</p>
-      <p>&copy; 2026 Nick Delevaux</p>
+    <footer class="slide-foot">
+      <span></span>
+      <span class="keys">Press <kbd>→</kbd> for takeaways</span>
     </footer>
   </main>
+
+  <script>
+    // Arrow keys and presentation clickers (Page Down) move to the next slide.
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") location.href = "takeaways.html";
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+/* Presentation slides (index.html, takeaways.html). Same colours, font and
+   radius as the app (css/styles.css). Each slide is a 16:9 box that fills a
+   laptop screen; all sizes scale with its width, so text stays large when the
+   browser is full-screen (F11, or Ctrl+Cmd+F on a Mac). */
+
+:root { --w: min(100vw, calc(100vh * 16 / 9)); }
+
+html, body { height: 100%; }
+body.slides {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #e9ecf0;
+  overflow: hidden;
+}
+
+.slide {
+  box-sizing: border-box;
+  width: var(--w);
+  height: calc(var(--w) * 9 / 16);
+  font-size: calc(var(--w) / 60);
+  padding: 2.2em 3.6em 1.8em;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.3em;
+  position: relative;
+  border-top: 0.45em solid var(--primary);
+}
+
+.slide a { color: inherit; }
+.slide :focus-visible { outline: 0.15em solid var(--left); outline-offset: 0.2em; }
+
+/* Top row */
+.slide-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+.presenter { font-size: 2.6em; font-weight: 750; margin: 0; letter-spacing: -0.01em; line-height: 1.1; }
+.kicker { font-size: 0.95em; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
+.back { font-size: 1em; font-weight: 600; text-decoration: none; color: var(--muted) !important; }
+.back:hover { color: var(--primary) !important; }
+
+/* Landing: problem statement left, two cards right */
+.landing-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3em; align-items: center; min-height: 0; }
+
+.problem { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.05em; counter-reset: line; }
+.problem li { display: grid; grid-template-columns: 1.9em 1fr; column-gap: 0.8em; counter-increment: line; }
+.problem li::before {
+  content: counter(line);
+  grid-row: span 2;
+  width: 1.9em; height: 1.9em; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primary); color: #fff; font-weight: 700; font-size: 1em;
+}
+.problem .label { font-size: 0.8em; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+.problem .line { font-size: 1.32em; line-height: 1.3; margin: 0.1em 0 0; }
+.problem li:first-child .line { font-weight: 700; }
+
+.cards { display: grid; gap: 1.3em; }
+.slide-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9em;
+  padding: 1.3em 1.4em;
+  border: 0.1em solid var(--border);
+  border-radius: calc(var(--radius) * 1.6);
+  background: var(--card);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.slide-card:hover, .slide-card:focus-visible { border-color: var(--primary); transform: translateY(-0.1em); box-shadow: 0 0.4em 1.2em rgba(31, 35, 40, 0.1); }
+.slide-card .icon { font-size: 2.1em; line-height: 1; }
+.slide-card h2 { font-size: 1.55em; margin: 0; }
+.slide-card p { margin: 0.25em 0 0; font-size: 0.95em; color: var(--muted); line-height: 1.35; }
+.slide-card .go { font-size: 1.6em; color: var(--primary); font-weight: 700; }
+.slide-card.primary { border-color: var(--primary); background: #fff5f4; }
+
+/* Takeaways: three sections */
+.takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5em; min-height: 0; }
+.takeaway {
+  border: 0.1em solid var(--border);
+  border-top: 0.3em solid var(--primary);
+  border-radius: calc(var(--radius) * 1.6);
+  background: var(--card);
+  padding: 1.3em 1.4em;
+  display: flex; flex-direction: column; gap: 0.7em;
+  min-height: 0;
+}
+.takeaway .icon { font-size: 2em; line-height: 1; }
+.takeaway h2 { font-size: 1.45em; line-height: 1.2; margin: 0; }
+.takeaway p { font-size: 1.12em; line-height: 1.4; margin: 0; }
+/* Placeholder text: clearly unfinished until it's replaced. */
+.placeholder-text { color: var(--muted); font-style: italic; border-left: 0.2em dashed var(--border); padding-left: 0.7em; }
+
+.slide-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.85em; color: var(--muted); }
+.slide-foot kbd { font: inherit; font-weight: 600; border: 0.08em solid var(--border); border-bottom-width: 0.15em; border-radius: 0.3em; padding: 0 0.35em; background: #fff; }
+
+/* Phones and tall windows: drop the fixed 16:9 box and let content flow. */
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  body.slides { display: block; overflow: auto; background: var(--bg); }
+  .slide { width: auto; height: auto; min-height: 100vh; font-size: 16px; padding: 1.5rem 1.25rem 2rem; gap: 1.5rem; }
+  .landing-body, .takeaways { grid-template-columns: 1fr; gap: 1.5rem; }
+  .presenter { font-size: 2rem; }
+  .problem .line { font-size: 1.2rem; }
+  .slide-foot .keys { display: none; }
+}

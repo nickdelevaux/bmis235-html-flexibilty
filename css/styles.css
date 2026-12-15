@@ -154,3 +154,9 @@ footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1re
   .sides { gap: 0.5rem; }
   .card { padding: 0.75rem 0.85rem 1rem; }
 }
+
+/* Demo profile: sample data must never pass for real results. */
+.alert-demo { background: #f3e8ff; color: #4c1d95; border: 2px dashed #7c3aed; }
+.demo-tag[hidden] { display: none; }
+.demo-tag { display: inline-block; vertical-align: middle; margin-left: 0.5rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #f3e8ff; color: #4c1d95; border: 1px dashed #7c3aed; font-size: 0.8rem; font-weight: 600; }
+.back-link { margin: 0; }
