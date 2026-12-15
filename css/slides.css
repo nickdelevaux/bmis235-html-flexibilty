@@ -76,16 +76,18 @@ body.slides {
 .slide-card.primary { border-color: var(--primary); background: #fff5f4; }
 
 /* Takeaways: three sections */
-.takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5em; min-height: 0; }
+.takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em; min-height: 0; }
 .takeaway {
   border: 0.1em solid var(--border);
   border-top: 0.3em solid var(--primary);
   border-radius: calc(var(--radius) * 1.6);
   background: var(--card);
-  padding: 1.3em 1.4em;
-  display: flex; flex-direction: column; gap: 0.7em;
+  padding: 0.9em 1.05em;
+  display: flex; flex-direction: column; gap: 0.5em;
   min-height: 0;
 }
+/* Takeaways slide only: a little less space above the cards, for longer text. */
+.slide:has(.takeaways) { padding-top: 1.8em; gap: 1em; }
 .takeaway .icon { font-size: 2em; line-height: 1; }
 .takeaway h2 { font-size: 1.45em; line-height: 1.2; margin: 0; }
 .takeaway p { font-size: 1.12em; line-height: 1.4; margin: 0; }
