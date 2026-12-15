@@ -55,6 +55,9 @@ test("landing slide at present/: name, 3-line problem statement, solution and ta
   const takeaways = html.match(/<a class="slide-card" href="([^"]+)">[\s\S]*?Takeaways/);
   assert.equal(resolve("present/index.html", takeaways[1]), "present/takeaways.html");
   assert.match(html, /location\.href = "takeaways\.html"/);
+  // Footer link to the home page (the full write-up).
+  const writeup = html.match(/<footer class="slide-foot">[\s\S]*?<a class="writeup-link" href="([^"]+)">Full project write-up →<\/a>/);
+  assert.equal(resolve("present/index.html", writeup[1]), "index.html");
 });
 
 test("takeaways slide: 3 filled-in sections and a back link to present/", () => {
